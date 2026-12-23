@@ -1,10 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import InteractivePiano from '../components/InteractivePiano.astro';
-import PricingCards from '../components/PricingCards.astro';
+import EarTuningDemo from '../components/EarTuningDemo.astro';
 import WhatsAppIcon from '../components/WhatsAppIcon.astro';
-import { SITE, GALLERY_ITEMS, buildWhatsAppUrl } from '../data/site';
+import { SITE, SERVICES, GALLERY_ITEMS, buildWhatsAppUrl } from '../data/site';
 
+const upright = SERVICES[0];
+const grand = SERVICES[1];
 const previewGallery = GALLERY_ITEMS.slice(0, 3);
 
 const bookingSteps = [
@@ -33,16 +35,17 @@ const bookingSteps = [
   title={`${SITE.name} — Jasa stem piano panggilan Jadetabek`}
   description="Jasa tuning (stem) piano akustik Upright dan Grand dengan pendengaran oleh Bapak Sudarwanto. Rumah di Cibodas Baru, Kota Tangerang. Melayani panggilan area Jadetabek."
   currentPath="/"
+  headerVariant="stage"
 >
-  <!-- Editorial Hero -->
-  <section class="bg-surface pt-10 pb-12 sm:pt-14 sm:pb-16 lg:pt-16">
-    <div class="container-page">
+  <!-- Full-Bleed Concert Fallboard Stage -->
+  <section class="flex min-h-[calc(100svh-4rem)] flex-col justify-between bg-stage text-white">
+    <div class="container-page flex flex-1 flex-col justify-center py-8 sm:py-10">
       <div class="hero-reveal max-w-3xl">
-        <h1 class="text-4xl font-bold leading-[1.08] tracking-[-0.035em] text-ink sm:text-5xl lg:text-[3.5rem]">
+        <h1 class="text-4xl font-bold leading-[1.06] tracking-[-0.035em] text-white sm:text-5xl lg:text-[3.75rem]">
           Stem piano akustik dengan pendengaran.
         </h1>
-        <p class="mt-5 max-w-xl text-base leading-relaxed text-ink-muted sm:text-lg">
-          Layanan panggilan untuk piano upright dan grand di area Jadetabek. Disetem langsung dengan telinga oleh Bapak Sudarwanto, bukan alat digital otomatis.
+        <p class="mt-4 max-w-xl text-base leading-relaxed text-white/70 sm:text-lg">
+          Layanan panggilan untuk piano upright dan grand di area Jadetabek. Disetem langsung dengan telinga oleh Bapak Sudarwanto dari Cibodas Baru, Kota Tangerang.
         </p>
 
         <div class="mt-7 flex flex-wrap items-center gap-3">
@@ -55,101 +58,111 @@ const bookingSteps = [
             <WhatsAppIcon class="h-4 w-4 shrink-0" />
             <span>Jadwalkan via WhatsApp</span>
           </a>
-          <a
-            href="/layanan"
-            class="btn-secondary px-5 py-3 text-sm"
-          >
-            <span>Lihat tarif lengkap</span>
+          <a href="#tarif" class="btn-stage-ghost px-5 py-3 text-sm">
+            Lihat tarif
           </a>
         </div>
       </div>
-
-      <!-- Interactive Acoustic Piano Banner -->
-      <div class="mt-10 sm:mt-12">
-        <InteractivePiano />
-
-        <!-- Crisp 1px Fact Rail -->
-        <dl class="mt-6 grid grid-cols-2 divide-y divide-border-hairline border-y border-border-hairline sm:grid-cols-4 sm:divide-x sm:divide-y-0">
-          <div class="py-4 pr-4 sm:px-5 sm:first:pl-0">
-            <dt class="text-xs text-ink-soft">Upright piano</dt>
-            <dd class="mt-1 text-base font-bold text-ink tabular-nums">Rp 350.000</dd>
-          </div>
-          <div class="py-4 pl-4 sm:px-5">
-            <dt class="text-xs text-ink-soft">Grand piano</dt>
-            <dd class="mt-1 text-base font-bold text-ink tabular-nums">Rp 500.000</dd>
-          </div>
-          <div class="py-4 pr-4 sm:px-5">
-            <dt class="text-xs text-ink-soft">Basis rumah</dt>
-            <dd class="mt-1 text-sm font-semibold text-ink">Cibodas Baru, Tangerang</dd>
-          </div>
-          <div class="py-4 pl-4 sm:px-5 sm:last:pr-0">
-            <dt class="text-xs text-ink-soft">Area panggilan</dt>
-            <dd class="mt-1 text-sm font-semibold text-ink">Jadetabek</dd>
-          </div>
-        </dl>
-      </div>
     </div>
+
+    <!-- Edge-to-Edge Live Oscilloscope + Interactive 2-Octave Piano -->
+    <InteractivePiano />
   </section>
 
-  <!-- Tarif Dasar (Ledger) -->
-  <section class="bg-surface py-14 sm:py-20">
-    <div class="container-page">
-      <div class="mb-8 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-        <div class="max-w-xl">
-          <h2 class="text-2xl font-bold tracking-[-0.025em] text-ink sm:text-3xl">
-            Tarif dasar stem piano
+  <!-- Key-Polarity Pricing Split (Ivory vs Ebony) -->
+  <section id="tarif" class="grid grid-cols-1 md:grid-cols-2">
+    <!-- Upright Piano: Ivory Key -->
+    <article class="flex flex-col justify-between border-b border-border-hairline bg-ivory px-6 py-14 sm:px-12 sm:py-20 md:border-r lg:px-16">
+      <div>
+        <div class="flex items-baseline justify-between gap-4">
+          <h2 class="text-xl font-bold tracking-tight text-ink sm:text-2xl">
+            {upright.name}
           </h2>
-          <p class="mt-2 text-sm leading-relaxed text-ink-muted sm:text-[15px]">
-            Khusus jasa penyetelan nada dengan pendengaran. Semua harga di luar ongkos transport.
-          </p>
+          <span class="text-xs font-medium text-ink-soft tabular-nums">
+            {upright.duration}
+          </span>
         </div>
+
+        <p class="mt-8 text-6xl font-bold leading-none tracking-[-0.04em] text-ink tabular-nums sm:text-7xl lg:text-[5.25rem]">
+          350K
+        </p>
+        <p class="mt-3 text-sm font-medium text-ink-muted tabular-nums">
+          {upright.priceFormatted} per unit, di luar ongkos transport
+        </p>
+
+        <p class="mt-6 max-w-md text-sm leading-relaxed text-ink-muted sm:text-[15px]">
+          {upright.description}
+        </p>
+      </div>
+
+      <div class="mt-10">
         <a
-          href="/layanan"
-          class="text-sm font-semibold text-ink underline decoration-border-hairline underline-offset-4 transition-colors hover:decoration-ink"
+          href={buildWhatsAppUrl(`Halo Pak Sudarwanto, saya mau pesan stem ${upright.name} (${upright.priceFormatted}, di luar ongkos transport).`)}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-whatsapp px-6 py-3 text-sm"
         >
-          Tahapan &amp; persiapan
+          <WhatsAppIcon class="h-4 w-4 shrink-0" />
+          <span>Pesan stem upright</span>
         </a>
       </div>
+    </article>
 
-      <PricingCards compact={true} />
-    </div>
-  </section>
-
-  <!-- Approach Split -->
-  <section class="border-y border-border-hairline bg-surface-subtle py-16 sm:py-20">
-    <div class="container-page">
-      <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
-        <div class="lg:col-span-6">
-          <div class="overflow-hidden rounded-lg bg-surface">
-            <img
-              src="/images/tuning-by-ear.png"
-              alt="Proses stem piano akustik dengan pendengaran langsung"
-              class="aspect-[4/3] w-full object-cover"
-              loading="lazy"
-            />
-          </div>
-        </div>
-        <div class="lg:col-span-6">
-          <h2 class="text-2xl font-bold tracking-[-0.025em] text-ink sm:text-3xl">
-            Kenapa disetem pakai telinga?
+    <!-- Grand Piano: Ebony Key -->
+    <article class="flex flex-col justify-between border-b border-border-hairline bg-ink px-6 py-14 text-white sm:px-12 sm:py-20 lg:px-16">
+      <div>
+        <div class="flex items-baseline justify-between gap-4">
+          <h2 class="text-xl font-bold tracking-tight text-white sm:text-2xl">
+            {grand.name}
           </h2>
-          <div class="mt-4 space-y-4 text-sm leading-relaxed text-ink-muted sm:text-[15px]">
-            <p>
-              Setiap piano akustik punya ukuran papan suara, umur senar, dan karakter ruangan yang berbeda. Menyamakan nada hanya mengandalkan angka di layar sering kali masih terasa kurang pas ketika akor dimainkan bersama.
-            </p>
-            <p>
-              Dengan mendengarkan getaran antar senar secara langsung, penyetelan disesuaikan agar suara dari bas sampai nada tinggi terdengar menyatu, jernih, dan enak didengar.
-            </p>
-          </div>
-          <div class="mt-7 flex flex-wrap gap-3">
-            <a href="/tentang" class="btn-secondary px-5 py-2.5 text-sm">
-              Tentang Pak Sudarwanto
-            </a>
-          </div>
+          <span class="text-xs font-medium text-white/55 tabular-nums">
+            {grand.duration}
+          </span>
         </div>
+
+        <p class="mt-8 text-6xl font-bold leading-none tracking-[-0.04em] text-white tabular-nums sm:text-7xl lg:text-[5.25rem]">
+          500K
+        </p>
+        <p class="mt-3 text-sm font-medium text-white/70 tabular-nums">
+          {grand.priceFormatted} per unit, di luar ongkos transport
+        </p>
+
+        <p class="mt-6 max-w-md text-sm leading-relaxed text-white/70 sm:text-[15px]">
+          {grand.description}
+        </p>
       </div>
-    </div>
+
+      <div class="mt-10">
+        <a
+          href={buildWhatsAppUrl(`Halo Pak Sudarwanto, saya mau pesan stem ${grand.name} (${grand.priceFormatted}, di luar ongkos transport).`)}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-whatsapp px-6 py-3 text-sm"
+        >
+          <WhatsAppIcon class="h-4 w-4 shrink-0" />
+          <span>Pesan stem grand</span>
+        </a>
+      </div>
+    </article>
   </section>
+
+  <!-- Quiet transport note bar -->
+  <div class="border-b border-border-hairline bg-surface">
+    <div class="container-page flex flex-col justify-between gap-2 py-4 text-xs text-ink-muted sm:flex-row sm:items-center sm:text-sm">
+      <p>
+        Ongkos transport dihitung sesuai jarak dari <strong class="font-semibold text-ink">Cibodas Baru, Kota Tangerang</strong> dan dikabarkan dulu lewat WhatsApp.
+      </p>
+      <a
+        href="/layanan"
+        class="shrink-0 font-semibold text-ink underline decoration-border-hairline underline-offset-4 transition-colors hover:decoration-ink"
+      >
+        Tahapan &amp; persiapan
+      </a>
+    </div>
+  </div>
+
+  <!-- Interactive Beat Comparison Demo -->
+  <EarTuningDemo />
 
   <!-- Booking Sequence -->
   <section class="bg-surface py-16 sm:py-20">
@@ -214,14 +227,14 @@ const bookingSteps = [
     </div>
   </section>
 
-  <!-- Location & Closing CTA -->
-  <section class="bg-ink py-14 text-surface sm:py-16">
+  <!-- Closing CTA -->
+  <section class="bg-stage py-14 text-white sm:py-16">
     <div class="container-page flex flex-col justify-between gap-8 md:flex-row md:items-center">
       <div class="max-w-xl">
         <h2 class="text-2xl font-bold tracking-[-0.02em] text-white sm:text-3xl">
           Butuh jadwal stem piano minggu ini?
         </h2>
-        <p class="mt-2 text-sm leading-relaxed text-white/75 sm:text-[15px]">
+        <p class="mt-2 text-sm leading-relaxed text-white/70 sm:text-[15px]">
           {SITE.address}. {SITE.hours}.
         </p>
       </div>

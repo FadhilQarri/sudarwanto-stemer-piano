@@ -1,0 +1,327 @@
+---
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+---
+
+<section class={compact ? '' : 'border-y border-border-hairline bg-surface-subtle py-16 sm:py-20'} id="dengar-bedanya">
+  <div class={compact ? '' : 'container-page'}>
+    <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-14">
+      <div class="lg:col-span-5">
+        <h2 class="text-2xl font-bold tracking-[-0.025em] text-ink sm:text-3xl">
+          Dengar bedanya nada fals dan selaras
+        </h2>
+        <p class="mt-3 text-sm leading-relaxed text-ink-muted sm:text-[15px]">
+          Setiap tuts piano akustik memukul 2–3 senar sekaligus. Ketika salah satu senar sedikit turun, telinga mendengar getaran naik-turun (<em>beat</em>). Saat menyetem dengan pendengaran, senar diselaraskan sampai getaran itu benar-benar tenang.
+        </p>
+        <p class="mt-3 text-sm leading-relaxed text-ink-muted sm:text-[15px]">
+          Putar nada uji di samping, lalu geser dial ke <strong class="font-semibold text-ink">0 cents</strong> untuk mendengar sendiri bedanya.
+        </p>
+      </div>
+
+      <div class="lg:col-span-7">
+        <div class="rounded-lg border border-border-hairline bg-surface p-6 sm:p-8">
+          <!-- Mode switch -->
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-border-hairline pb-5">
+            <div class="inline-flex rounded-md border border-border-hairline bg-surface-subtle p-0.5 text-xs" role="group" aria-label="Pilih nada uji">
+              <button
+                type="button"
+                id="ear-mode-unison"
+                class="cursor-pointer rounded bg-ink px-3 py-1.5 font-medium text-white transition-colors"
+                aria-pressed="true"
+              >
+                Unison A4 (440 Hz)
+              </button>
+              <button
+                type="button"
+                id="ear-mode-chord"
+                class="cursor-pointer rounded px-3 py-1.5 font-medium text-ink-muted transition-colors hover:text-ink"
+                aria-pressed="false"
+              >
+                Akor C mayor
+              </button>
+            </div>
+
+            <span id="ear-status-badge" class="text-xs font-semibold tabular-nums text-felt">
+              Fals (+10 cents)
+            </span>
+          </div>
+
+          <!-- Big Detune Readout -->
+          <div class="mt-6 flex items-baseline justify-between gap-4">
+            <div>
+              <p class="text-xs text-ink-soft">Selisih dua senar unison</p>
+              <p id="ear-cents-readout" class="mt-1 text-3xl font-bold tracking-tight text-ink tabular-nums sm:text-4xl">
+                +10 cents
+              </p>
+            </div>
+            <div class="text-right">
+              <p class="text-xs text-ink-soft">Perkiraan beat</p>
+              <p id="ear-beat-readout" class="mt-1 text-base font-semibold text-ink tabular-nums">
+                2.5 / detik
+              </p>
+            </div>
+          </div>
+
+          <!-- Range Slider -->
+          <div class="mt-6">
+            <label for="ear-detune-slider" class="sr-only">Atur selisih nada dalam satuan cents</label>
+            <input
+              type="range"
+              id="ear-detune-slider"
+              class="tuning-slider"
+              min="-18"
+              max="18"
+              step="1"
+              value="10"
+            />
+            <div class="mt-2 flex justify-between text-[11px] text-ink-soft tabular-nums">
+              <span>-18c (turun)</span>
+              <span>0c (selaras)</span>
+              <span>+18c (naik)</span>
+            </div>
+          </div>
+
+          <!-- Visual Beat Pulse Bar -->
+          <div class="mt-6 overflow-hidden rounded border border-border-hairline bg-surface-subtle p-2">
+            <canvas
+              id="ear-beat-canvas"
+              class="block h-12 w-full"
+              aria-label="Visualisasi getaran beat dua senar"
+            ></canvas>
+          </div>
+
+          <!-- Controls -->
+          <div class="mt-6 flex flex-wrap gap-3">
+            <button
+              type="button"
+              id="ear-play-btn"
+              class="cursor-pointer inline-flex items-center justify-center gap-2 rounded-lg bg-ink px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-ink/85"
+            >
+              <span id="ear-play-label">Putar nada uji</span>
+            </button>
+            <button
+              type="button"
+              id="ear-lock-btn"
+              class="btn-secondary cursor-pointer px-5 py-2.5 text-sm"
+            >
+              Kunci ke 0c (Selaras)
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const slider = document.getElementById('ear-detune-slider') as HTMLInputElement | null;
+  const centsReadout = document.getElementById('ear-cents-readout');
+  const beatReadout = document.getElementById('ear-beat-readout');
+  const statusBadge = document.getElementById('ear-status-badge');
+  const playBtn = document.getElementById('ear-play-btn');
+  const playLabel = document.getElementById('ear-play-label');
+  const lockBtn = document.getElementById('ear-lock-btn');
+  const modeUnison = document.getElementById('ear-mode-unison');
+  const modeChord = document.getElementById('ear-mode-chord');
+  const beatCanvas = document.getElementById('ear-beat-canvas') as HTMLCanvasElement | null;
+
+  if (slider && beatCanvas) {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let cents = Number(slider.value) || 10;
+    let mode: 'unison' | 'chord' = 'unison';
+    let isPlaying = false;
+    let phase = 0;
+    let rafId = 0;
+
+    let ctx: AudioContext | null = null;
+    let masterGain: GainNode | null = null;
+    let voices: Array<{ oscA: OscillatorNode; oscB: OscillatorNode; baseFreq: number }> = [];
+
+    function beatHz(baseFreq: number, c: number): number {
+      return Math.abs(baseFreq * Math.pow(2, c / 1200) - baseFreq);
+    }
+
+    function updateReadouts() {
+      const sign = cents > 0 ? '+' : '';
+      const b = beatHz(mode === 'unison' ? 440 : 261.63, cents);
+      if (centsReadout) centsReadout.textContent = `${sign}${cents} cents`;
+      if (beatReadout) {
+        beatReadout.textContent = cents === 0 ? 'Tenang (0 / detik)' : `${b.toFixed(1)} / detik`;
+      }
+      if (statusBadge) {
+        if (cents === 0) {
+          statusBadge.textContent = 'Selaras (0 cents)';
+          statusBadge.className = 'text-xs font-semibold tabular-nums text-whatsapp';
+        } else {
+          statusBadge.textContent = `Fals (${sign}${cents} cents)`;
+          statusBadge.className = 'text-xs font-semibold tabular-nums text-felt';
+        }
+      }
+      voices.forEach((v) => {
+        if (ctx) v.oscB.detune.setTargetAtTime(cents, ctx.currentTime, 0.03);
+      });
+    }
+
+    function sizeBeatCanvas() {
+      if (!beatCanvas) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = beatCanvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+      beatCanvas.width = Math.round(rect.width * dpr);
+      beatCanvas.height = Math.round(rect.height * dpr);
+    }
+
+    function drawBeatWave() {
+      if (!beatCanvas) return;
+      const c2d = beatCanvas.getContext('2d');
+      if (!c2d) return;
+      const { width, height } = beatCanvas;
+      c2d.clearRect(0, 0, width, height);
+
+      c2d.strokeStyle = cents === 0 ? '#15803D' : '#7A1E24';
+      c2d.lineWidth = Math.max(1.8, (window.devicePixelRatio || 1) * 1.15);
+      c2d.beginPath();
+
+      const cycles = 12;
+      const beatFactor = Math.abs(cents) / 18;
+      for (let x = 0; x <= width; x += 2) {
+        const t = x / width;
+        const carrier = Math.sin(2 * Math.PI * cycles * t + phase);
+        // Envelope shows the beating amplitude wobble proportional to detune cents
+        const envelope = beatFactor === 0 ? 0.8 : 0.25 + 0.7 * Math.abs(Math.cos(Math.PI * (0.6 + beatFactor * 4.2) * t - phase * 0.18));
+        const y = height / 2 + carrier * envelope * (height * 0.38);
+        if (x === 0) c2d.moveTo(x, y);
+        else c2d.lineTo(x, y);
+      }
+      c2d.stroke();
+
+      if (!prefersReduced) {
+        phase += isPlaying ? 0.14 : 0.04;
+        rafId = window.requestAnimationFrame(drawBeatWave);
+      }
+    }
+
+    function stopAudio() {
+      if (masterGain && ctx) {
+        const now = ctx.currentTime;
+        masterGain.gain.cancelScheduledValues(now);
+        masterGain.gain.setTargetAtTime(0.0001, now, 0.04);
+      }
+      const oldVoices = voices;
+      voices = [];
+      window.setTimeout(() => {
+        oldVoices.forEach((v) => {
+          try {
+            v.oscA.stop();
+            v.oscB.stop();
+          } catch {
+            // already stopped
+          }
+        });
+      }, 180);
+      isPlaying = false;
+      if (playLabel) playLabel.textContent = 'Putar nada uji';
+    }
+
+    function startAudio() {
+      stopAudio();
+      try {
+        if (!ctx) {
+          const Ctx =
+            window.AudioContext ||
+            (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+          if (!Ctx) return;
+          ctx = new Ctx();
+        }
+        if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+
+        masterGain = ctx.createGain();
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.value = 1800;
+
+        const freqs = mode === 'unison' ? [440] : [261.63, 329.63, 392.0];
+        const perVoice = 0.14 / freqs.length;
+
+        freqs.forEach((f) => {
+          if (!ctx || !masterGain) return;
+          const oscA = ctx.createOscillator();
+          const oscB = ctx.createOscillator();
+          const g = ctx.createGain();
+          oscA.type = 'triangle';
+          oscB.type = 'triangle';
+          oscA.frequency.value = f;
+          oscB.frequency.value = f;
+          oscB.detune.value = cents;
+          g.gain.value = perVoice;
+          oscA.connect(g);
+          oscB.connect(g);
+          g.connect(filter);
+          oscA.start();
+          oscB.start();
+          voices.push({ oscA, oscB, baseFreq: f });
+        });
+
+        masterGain.gain.setValueAtTime(0.0001, ctx.currentTime);
+        masterGain.gain.exponentialRampToValueAtTime(1, ctx.currentTime + 0.08);
+        filter.connect(masterGain);
+        masterGain.connect(ctx.destination);
+
+        isPlaying = true;
+        if (playLabel) playLabel.textContent = 'Hentikan';
+      } catch {
+        isPlaying = false;
+      }
+    }
+
+    function setMode(next: 'unison' | 'chord') {
+      mode = next;
+      if (modeUnison && modeChord) {
+        modeUnison.setAttribute('aria-pressed', String(next === 'unison'));
+        modeChord.setAttribute('aria-pressed', String(next === 'chord'));
+        modeUnison.className = next === 'unison'
+          ? 'cursor-pointer rounded bg-ink px-3 py-1.5 font-medium text-white transition-colors'
+          : 'cursor-pointer rounded px-3 py-1.5 font-medium text-ink-muted transition-colors hover:text-ink';
+        modeChord.className = next === 'chord'
+          ? 'cursor-pointer rounded bg-ink px-3 py-1.5 font-medium text-white transition-colors'
+          : 'cursor-pointer rounded px-3 py-1.5 font-medium text-ink-muted transition-colors hover:text-ink';
+      }
+      updateReadouts();
+      if (isPlaying) startAudio();
+    }
+
+    slider.addEventListener('input', () => {
+      cents = Number(slider.value);
+      updateReadouts();
+      if (prefersReduced) drawBeatWave();
+    });
+
+    lockBtn?.addEventListener('click', () => {
+      cents = 0;
+      slider.value = '0';
+      updateReadouts();
+      if (!isPlaying) startAudio();
+      if (prefersReduced) drawBeatWave();
+    });
+
+    playBtn?.addEventListener('click', () => {
+      if (isPlaying) stopAudio();
+      else startAudio();
+    });
+
+    modeUnison?.addEventListener('click', () => setMode('unison'));
+    modeChord?.addEventListener('click', () => setMode('chord'));
+
+    sizeBeatCanvas();
+    updateReadouts();
+    drawBeatWave();
+    window.addEventListener('resize', sizeBeatCanvas);
+    window.addEventListener('pagehide', () => {
+      stopAudio();
+      if (rafId) window.cancelAnimationFrame(rafId);
+    });
+  }
+</script>
