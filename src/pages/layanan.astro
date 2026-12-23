@@ -51,7 +51,7 @@ const preparationChecklist = [
 
   <!-- Key-Polarity Boxed Pricing Split -->
   <section class="grid grid-cols-1 border-b border-ink md:grid-cols-2">
-    <article class="flex flex-col justify-between border-b border-ink bg-surface p-8 sm:p-12 md:border-r md:border-b-0 lg:p-16">
+    <article data-reveal="left" class="flex flex-col justify-between border-b border-ink bg-surface p-8 sm:p-12 md:border-r md:border-b-0 lg:p-16">
       <div>
         <div class="flex items-baseline justify-between gap-4 border-b border-ink pb-4">
           <h2 class="text-xl font-bold tracking-tight text-ink sm:text-2xl">{upright.name}</h2>
@@ -83,7 +83,7 @@ const preparationChecklist = [
       </div>
     </article>
 
-    <article class="flex flex-col justify-between bg-ink p-8 text-white sm:p-12 lg:p-16">
+    <article data-reveal="right" data-delay="90" class="flex flex-col justify-between bg-ink p-8 text-white sm:p-12 lg:p-16">
       <div>
         <div class="flex items-baseline justify-between gap-4 border-b border-white/25 pb-4">
           <h2 class="text-xl font-bold tracking-tight text-white sm:text-2xl">{grand.name}</h2>
@@ -117,11 +117,13 @@ const preparationChecklist = [
   </section>
 
   <!-- Interactive Ear Tuning Demo -->
-  <EarTuningDemo />
+  <div data-reveal>
+    <EarTuningDemo />
+  </div>
 
   <!-- Boxed 4-Step Visit Grid -->
   <section class="border-b border-ink bg-surface">
-    <div class="border-b border-ink px-6 py-8 sm:px-10 lg:px-14">
+    <div data-reveal class="border-b border-ink px-6 py-8 sm:px-10 lg:px-14">
       <h2 class="text-2xl font-bold tracking-[-0.025em] text-ink sm:text-3xl">
         Tahapan pengerjaan
       </h2>
@@ -129,6 +131,8 @@ const preparationChecklist = [
     <ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
       {visitSteps.map((item, idx) => (
         <li
+          data-reveal
+          data-delay={String(idx * 65)}
           class:list={[
             'border-b border-ink p-6 sm:p-8 lg:border-b-0',
             idx % 2 === 0 ? 'sm:border-r' : '',

@@ -92,6 +92,8 @@ import { SITE, SERVICE_AREAS, buildWhatsAppUrl } from '../data/site';
     <div class="grid grid-cols-1 md:grid-cols-2">
       {SERVICE_AREAS.map((area, idx) => (
         <div
+          data-reveal
+          data-delay={String((idx % 2) * 80)}
           class:list={[
             'border-b border-ink p-6 sm:p-10',
             idx % 2 === 0 ? 'md:border-r' : '',

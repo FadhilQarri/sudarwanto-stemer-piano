@@ -37,13 +37,14 @@ const bookingSteps = [
   currentPath="/"
   headerVariant="stage"
 >
-  <!-- Hero Banner: Angled B&W Piano Keys Background with Readable Overlay -->
+  <!-- Hero Banner: Angled B&W Piano Keys Background with Subtle Parallax -->
   <section class="relative overflow-hidden border-b border-ink bg-stage text-white">
     <img
       src="/images/hero-piano-keys-bw.jpg"
       alt=""
       aria-hidden="true"
-      class="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-55"
+      data-parallax="0.18"
+      class="pointer-events-none absolute inset-0 h-full w-full scale-105 object-cover object-center opacity-55"
     />
     <div
       class="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0A0A0A]/90 via-[#0A0A0A]/70 to-[#0A0A0A]/45"
@@ -79,19 +80,19 @@ const bookingSteps = [
 
   <!-- Boxed 4-Cell Fact Grid -->
   <dl class="grid grid-cols-2 border-b border-ink bg-surface md:grid-cols-4">
-    <div class="border-r border-b border-ink p-5 sm:p-6 md:border-b-0">
+    <div data-reveal data-delay="0" class="border-r border-b border-ink p-5 sm:p-6 md:border-b-0">
       <dt class="text-xs text-ink-soft">Upright piano</dt>
       <dd class="mt-1.5 text-lg font-bold text-ink tabular-nums sm:text-xl">Rp 350.000</dd>
     </div>
-    <div class="border-b border-ink p-5 sm:p-6 md:border-r md:border-b-0">
+    <div data-reveal data-delay="60" class="border-b border-ink p-5 sm:p-6 md:border-r md:border-b-0">
       <dt class="text-xs text-ink-soft">Grand piano</dt>
       <dd class="mt-1.5 text-lg font-bold text-ink tabular-nums sm:text-xl">Rp 500.000</dd>
     </div>
-    <div class="border-r border-ink p-5 sm:p-6">
+    <div data-reveal data-delay="120" class="border-r border-ink p-5 sm:p-6">
       <dt class="text-xs text-ink-soft">Basis rumah</dt>
       <dd class="mt-1.5 text-sm font-bold text-ink sm:text-base">Cibodas Baru, Tangerang</dd>
     </div>
-    <div class="p-5 sm:p-6">
+    <div data-reveal data-delay="180" class="p-5 sm:p-6">
       <dt class="text-xs text-ink-soft">Area panggilan</dt>
       <dd class="mt-1.5 text-sm font-bold text-ink sm:text-base">Jadetabek</dd>
     </div>
@@ -99,7 +100,10 @@ const bookingSteps = [
 
   <!-- Boxed Pricing Split (White vs Black) -->
   <section id="tarif" class="grid grid-cols-1 border-b border-ink md:grid-cols-2">
-    <article class="flex flex-col justify-between border-b border-ink bg-surface p-8 sm:p-12 md:border-r md:border-b-0 lg:p-16">
+    <article
+      data-reveal="left"
+      class="flex flex-col justify-between border-b border-ink bg-surface p-8 sm:p-12 md:border-r md:border-b-0 lg:p-16"
+    >
       <div>
         <div class="flex items-baseline justify-between gap-4 border-b border-ink pb-4">
           <h2 class="text-xl font-bold tracking-tight text-ink sm:text-2xl">{upright.name}</h2>
@@ -130,7 +134,11 @@ const bookingSteps = [
       </div>
     </article>
 
-    <article class="flex flex-col justify-between bg-ink p-8 text-white sm:p-12 lg:p-16">
+    <article
+      data-reveal="right"
+      data-delay="90"
+      class="flex flex-col justify-between bg-ink p-8 text-white sm:p-12 lg:p-16"
+    >
       <div>
         <div class="flex items-baseline justify-between gap-4 border-b border-white/25 pb-4">
           <h2 class="text-xl font-bold tracking-tight text-white sm:text-2xl">{grand.name}</h2>
@@ -167,22 +175,24 @@ const bookingSteps = [
     <p>
       Ongkos transport disesuaikan jarak dari <strong class="font-semibold text-ink">Cibodas Baru, Kota Tangerang</strong> dan dikabarkan dulu lewat WhatsApp.
     </p>
-    <a href="/layanan" class="shrink-0 font-semibold text-ink underline underline-offset-4">
+    <a href="/layanan" class="link-wipe shrink-0 font-semibold text-ink">
       Tahapan &amp; persiapan
     </a>
   </div>
 
   <!-- Interactive Piano Keys (Monochrome Boxed) -->
-  <section class="border-b border-ink">
+  <section data-reveal class="border-b border-ink">
     <InteractivePiano />
   </section>
 
   <!-- Interactive Beat Comparison Demo -->
-  <EarTuningDemo />
+  <div data-reveal>
+    <EarTuningDemo />
+  </div>
 
   <!-- Boxed 3-Step Booking Grid -->
   <section class="border-b border-ink bg-surface">
-    <div class="border-b border-ink px-6 py-8 sm:px-10 lg:px-14">
+    <div data-reveal class="border-b border-ink px-6 py-8 sm:px-10 lg:px-14">
       <h2 class="text-2xl font-bold tracking-[-0.025em] text-ink sm:text-3xl">
         Cara pesan jadwal
       </h2>
@@ -191,6 +201,8 @@ const bookingSteps = [
     <ol class="grid grid-cols-1 md:grid-cols-3">
       {bookingSteps.map((step, idx) => (
         <li
+          data-reveal
+          data-delay={String(idx * 75)}
           class:list={[
             'p-6 sm:p-10',
             idx < 2 ? 'border-b border-ink md:border-r md:border-b-0' : '',
@@ -208,11 +220,11 @@ const bookingSteps = [
 
   <!-- Boxed Monochrome Gallery Strip -->
   <section class="border-b border-ink bg-surface">
-    <div class="flex flex-col justify-between gap-3 border-b border-ink px-6 py-8 sm:flex-row sm:items-end sm:px-10 lg:px-14">
+    <div data-reveal class="flex flex-col justify-between gap-3 border-b border-ink px-6 py-8 sm:flex-row sm:items-end sm:px-10 lg:px-14">
       <h2 class="text-2xl font-bold tracking-[-0.025em] text-ink sm:text-3xl">
         Galeri
       </h2>
-      <a href="/galeri" class="text-sm font-semibold text-ink underline underline-offset-4">
+      <a href="/galeri" class="link-wipe text-sm font-semibold text-ink">
         Lihat semua foto
       </a>
     </div>
@@ -221,6 +233,8 @@ const bookingSteps = [
       {previewGallery.map((item, idx) => (
         <a
           href="/galeri"
+          data-reveal
+          data-delay={String(idx * 75)}
           class:list={[
             'group flex flex-col',
             idx < 2 ? 'border-b border-ink md:border-r md:border-b-0' : '',
@@ -234,7 +248,7 @@ const bookingSteps = [
               loading="lazy"
             />
           </div>
-          <div class="flex items-center justify-between gap-3 p-5">
+          <div class="flex items-center justify-between gap-3 p-5 transition-colors group-hover:bg-surface-subtle">
             <p class="text-sm font-bold text-ink">{item.title}</p>
             <span class="text-xs text-ink-soft">{item.category}</span>
           </div>
@@ -244,7 +258,7 @@ const bookingSteps = [
   </section>
 
   <!-- Solid Black Closing CTA Box -->
-  <section class="bg-ink px-6 py-14 text-white sm:px-10 sm:py-16 lg:px-14">
+  <section data-reveal class="bg-ink px-6 py-14 text-white sm:px-10 sm:py-16 lg:px-14">
     <div class="flex flex-col justify-between gap-8 md:flex-row md:items-center">
       <div class="max-w-xl">
         <h2 class="text-2xl font-bold tracking-[-0.02em] text-white sm:text-3xl">

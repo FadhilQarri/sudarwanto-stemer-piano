@@ -18,7 +18,7 @@ import { SITE, GALLERY_ITEMS, buildWhatsAppUrl } from '../data/site';
   <section class="border-b border-ink bg-surface">
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
       {GALLERY_ITEMS.map((item, idx) => (
-        <figure class="group flex flex-col border-b border-ink sm:border-r">
+        <figure data-reveal data-delay={String((idx % 3) * 70)} class="group flex flex-col border-b border-ink sm:border-r">
           <button
             type="button"
             class="gallery-card block w-full overflow-hidden border-b border-ink bg-surface-subtle text-left focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-ink"

@@ -91,6 +91,8 @@ const principles = [
     <div class="grid grid-cols-1 md:grid-cols-3">
       {principles.map((item, idx) => (
         <div
+          data-reveal
+          data-delay={String(idx * 75)}
           class:list={[
             'p-6 sm:p-10',
             idx < 2 ? 'border-b border-ink md:border-r md:border-b-0' : '',

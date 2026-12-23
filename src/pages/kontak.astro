@@ -88,7 +88,7 @@ import { SITE, buildWhatsAppUrl } from '../data/site';
   </section>
 
   <section id="faq" class="grid grid-cols-1 border-b border-ink bg-surface lg:grid-cols-12">
-    <div class="border-b border-ink p-8 sm:p-10 lg:col-span-4 lg:border-r lg:border-b-0">
+    <div data-reveal="left" class="border-b border-ink p-8 sm:p-10 lg:col-span-4 lg:border-r lg:border-b-0">
       <h2 class="text-2xl font-bold tracking-[-0.025em] text-ink sm:text-3xl">
         Pertanyaan umum
       </h2>
@@ -97,7 +97,7 @@ import { SITE, buildWhatsAppUrl } from '../data/site';
       </p>
     </div>
 
-    <div class="lg:col-span-8">
+    <div data-reveal="right" data-delay="75" class="lg:col-span-8">
       <FaqAccordion />
     </div>
   </section>
