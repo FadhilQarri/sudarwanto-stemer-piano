@@ -1,0 +1,247 @@
+---
+import WhatsAppIcon from './WhatsAppIcon.astro';
+import { SITE, SERVICES } from '../data/site';
+
+const cities = [
+  'Kota Tangerang',
+  'Kabupaten Tangerang / Tangerang Selatan',
+  'Jakarta Barat',
+  'Jakarta Pusat',
+  'Jakarta Selatan',
+  'Jakarta Timur',
+  'Jakarta Utara',
+  'Depok',
+  'Bekasi',
+];
+---
+
+<div class="rounded-2xl border border-border-subtle bg-surface p-6 shadow-xs sm:p-8">
+  <div class="mb-6">
+    <h2 class="font-serif text-2xl font-normal tracking-tight text-ink sm:text-3xl">
+      Pesan jadwal tuning
+    </h2>
+    <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+      Lengkapi data singkat di bawah ini. Pesan akan langsung tersusun dan terbuka di WhatsApp menuju
+      <span class="font-medium text-ink">{SITE.phoneDisplay}</span> untuk konfirmasi jadwal dan ongkos transport.
+    </p>
+  </div>
+
+  <form
+    id="wa-booking-form"
+    class="space-y-5"
+    data-whatsapp={SITE.whatsappNumber}
+    novalidate
+  >
+    <div>
+      <label for="booking-name" class="block text-sm font-medium text-ink">
+        Nama lengkap <span class="text-accent">*</span>
+      </label>
+      <input
+        type="text"
+        id="booking-name"
+        name="name"
+        required
+        maxlength="80"
+        autocomplete="name"
+        placeholder="Contoh: Ibu Rina / Bapak Budi"
+        class="mt-1.5 block w-full rounded-xl border border-border-subtle bg-surface-warm/50 px-4 py-3 text-sm text-ink placeholder:text-ink-muted/60 transition focus:border-accent focus:bg-surface focus:outline-none focus:ring-2 focus:ring-accent/20"
+      />
+    </div>
+
+    <div class="grid gap-5 sm:grid-cols-2">
+      <div>
+        <label for="booking-piano" class="block text-sm font-medium text-ink">
+          Jenis piano <span class="text-accent">*</span>
+        </label>
+        <select
+          id="booking-piano"
+          name="pianoType"
+          required
+          class="mt-1.5 block w-full rounded-xl border border-border-subtle bg-surface-warm/50 px-4 py-3 text-sm text-ink transition focus:border-accent focus:bg-surface focus:outline-none focus:ring-2 focus:ring-accent/20"
+        >
+          {SERVICES.map((service) => (
+            <option
+              value={`${service.name} — ${service.priceFormatted}`}
+              data-price={service.priceFormatted}
+              data-label={service.name}
+            >
+              {service.name} — {service.priceFormatted}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      <div>
+        <label for="booking-city" class="block text-sm font-medium text-ink">
+          Kota atau wilayah <span class="text-accent">*</span>
+        </label>
+        <select
+          id="booking-city"
+          name="city"
+          required
+          class="mt-1.5 block w-full rounded-xl border border-border-subtle bg-surface-warm/50 px-4 py-3 text-sm text-ink transition focus:border-accent focus:bg-surface focus:outline-none focus:ring-2 focus:ring-accent/20"
+        >
+          {cities.map((city) => (
+            <option value={city}>{city}</option>
+          ))}
+        </select>
+      </div>
+    </div>
+
+    <div>
+      <label for="booking-address" class="block text-sm font-medium text-ink">
+        Alamat atau area singkat <span class="text-accent">*</span>
+      </label>
+      <input
+        type="text"
+        id="booking-address"
+        name="address"
+        required
+        maxlength="160"
+        autocomplete="street-address"
+        placeholder="Contoh: Perumahan Banjar Wijaya, Cipondoh"
+        class="mt-1.5 block w-full rounded-xl border border-border-subtle bg-surface-warm/50 px-4 py-3 text-sm text-ink placeholder:text-ink-muted/60 transition focus:border-accent focus:bg-surface focus:outline-none focus:ring-2 focus:ring-accent/20"
+      />
+    </div>
+
+    <div>
+      <label for="booking-schedule" class="block text-sm font-medium text-ink">
+        Pilihan hari dan jadwal <span class="text-accent">*</span>
+      </label>
+      <input
+        type="text"
+        id="booking-schedule"
+        name="schedule"
+        required
+        maxlength="100"
+        placeholder="Contoh: Sabtu pagi sekitar pukul 10.00 WIB"
+        class="mt-1.5 block w-full rounded-xl border border-border-subtle bg-surface-warm/50 px-4 py-3 text-sm text-ink placeholder:text-ink-muted/60 transition focus:border-accent focus:bg-surface focus:outline-none focus:ring-2 focus:ring-accent/20"
+      />
+    </div>
+
+    <div>
+      <label for="booking-notes" class="block text-sm font-medium text-ink">
+        Catatan tambahan <span class="font-normal text-ink-muted">(opsional)</span>
+      </label>
+      <textarea
+        id="booking-notes"
+        name="notes"
+        rows="3"
+        maxlength="300"
+        placeholder="Contoh: Merek piano, kapan terakhir di-tuning, atau patokan lokasi"
+        class="mt-1.5 block w-full resize-none rounded-xl border border-border-subtle bg-surface-warm/50 px-4 py-3 text-sm text-ink placeholder:text-ink-muted/60 transition focus:border-accent focus:bg-surface focus:outline-none focus:ring-2 focus:ring-accent/20"
+      ></textarea>
+    </div>
+
+    <div class="rounded-xl border border-border-subtle bg-surface-warm p-4 sm:p-5">
+      <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p class="text-xs font-medium text-ink-muted">
+            Estimasi biaya dasar tuning
+          </p>
+          <p id="booking-preview-label" class="mt-0.5 text-sm font-semibold text-ink">
+            {SERVICES[0].name}
+          </p>
+        </div>
+        <p id="booking-preview-price" class="font-serif text-2xl font-normal text-ink">
+          {SERVICES[0].priceFormatted}
+        </p>
+      </div>
+      <p class="mt-2 border-t border-border-subtle pt-2 text-xs leading-relaxed text-ink-muted">
+        Biaya di atas adalah tarif dasar tuning <strong class="font-semibold text-ink">di luar ongkos transport</strong>.
+        Ongkos transport disesuaikan jarak dari Cibodas Baru, Kota Tangerang dan dikonfirmasi sebelum kunjungan.
+      </p>
+    </div>
+
+    <p id="booking-error" class="hidden rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-700" role="alert"></p>
+
+    <button
+      type="submit"
+      class="btn-whatsapp w-full cursor-pointer px-6 py-3.5 text-sm"
+    >
+      <WhatsAppIcon class="h-5 w-5 shrink-0" />
+      <span>Kirim jadwal via WhatsApp</span>
+    </button>
+  </form>
+</div>
+
+<script>
+  const form = document.getElementById('wa-booking-form');
+  const pianoSelect = document.getElementById('booking-piano');
+  const previewLabel = document.getElementById('booking-preview-label');
+  const previewPrice = document.getElementById('booking-preview-price');
+  const errorBox = document.getElementById('booking-error');
+
+  function cleanText(value: FormDataEntryValue | null, maxLength: number): string {
+    return String(value ?? '')
+      .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
+      .trim()
+      .slice(0, maxLength);
+  }
+
+  function updateFeePreview() {
+    if (!(pianoSelect instanceof HTMLSelectElement)) return;
+    const selected = pianoSelect.options[pianoSelect.selectedIndex];
+    if (!selected) return;
+    const label = selected.getAttribute('data-label') || selected.value;
+    const price = selected.getAttribute('data-price') || '';
+    if (previewLabel) previewLabel.textContent = label;
+    if (previewPrice) previewPrice.textContent = price;
+  }
+
+  if (pianoSelect instanceof HTMLSelectElement) {
+    pianoSelect.addEventListener('change', updateFeePreview);
+    updateFeePreview();
+  }
+
+  if (form instanceof HTMLFormElement) {
+    const rawWa = (form.dataset.whatsapp || '').replace(/\D/g, '');
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!rawWa) return;
+
+      const formData = new FormData(form);
+      const name = cleanText(formData.get('name'), 80);
+      const pianoType = cleanText(formData.get('pianoType'), 80);
+      const city = cleanText(formData.get('city'), 60);
+      const address = cleanText(formData.get('address'), 160);
+      const schedule = cleanText(formData.get('schedule'), 100);
+      const notes = cleanText(formData.get('notes'), 300);
+
+      if (!name || !address || !schedule) {
+        if (errorBox) {
+          errorBox.textContent = 'Lengkapi nama, alamat/area singkat, dan pilihan jadwal terlebih dahulu.';
+          errorBox.classList.remove('hidden');
+        }
+        return;
+      }
+
+      if (errorBox) {
+        errorBox.classList.add('hidden');
+        errorBox.textContent = '';
+      }
+
+      const lines = [
+        'Halo Bapak Sudarwanto, saya ingin menjadwalkan tuning piano.',
+        '',
+        `Nama: ${name}`,
+        `Jenis Piano: ${pianoType} (di luar ongkos transport)`,
+        `Kota/Wilayah: ${city}`,
+        `Alamat/Area: ${address}`,
+        `Pilihan Jadwal: ${schedule}`,
+      ];
+
+      if (notes) {
+        lines.push(`Catatan Tambahan: ${notes}`);
+      }
+
+      lines.push('');
+      lines.push('Mohon informasi ketersediaan jadwal dan estimasi ongkos transportnya. Terima kasih.');
+
+      const message = encodeURIComponent(lines.join('\n'));
+      const url = `https://wa.me/${rawWa}?text=${message}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+  }
+</script>

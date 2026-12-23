@@ -1,0 +1,95 @@
+---
+import '../styles/global.css';
+import { SITE } from '../data/site';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppFloat from '../components/WhatsAppFloat.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  currentPath?: string;
+  ogImage?: string;
+}
+
+const {
+  title = `${SITE.name} — ${SITE.tagline}`,
+  description = SITE.description,
+  currentPath = Astro.url.pathname,
+  ogImage = '/images/hero-piano.png',
+} = Astro.props;
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: SITE.name,
+  description: SITE.description,
+  telephone: '+62-813-8861-2734',
+  priceRange: 'Rp350.000 - Rp500.000',
+  hasMap: SITE.mapsUrl,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Jl. Hanila IV, RT.006/RW.007, Cibodas Baru, Kec. Cibodas',
+    addressLocality: 'Kota Tangerang',
+    addressRegion: 'Banten',
+    postalCode: '15138',
+    addressCountry: 'ID',
+  },
+  areaServed: [
+    'Jakarta',
+    'Depok',
+    'Tangerang',
+    'Bekasi',
+  ],
+};
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#FFFFFF" />
+    <title>{title}</title>
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content="Sudarwanto Stemer Piano — tuning piano akustik dengan pendengaran di Jadetabek" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  </head>
+  <body class="flex min-h-screen flex-col bg-surface text-ink antialiased">
+    <a
+      href="#konten-utama"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+    >
+      Lewati ke konten utama
+    </a>
+
+    <Header currentPath={currentPath} />
+
+    <main id="konten-utama" class="flex-1">
+      <slot />
+    </main>
+
+    <Footer />
+    <WhatsAppFloat />
+  </body>
+</html>

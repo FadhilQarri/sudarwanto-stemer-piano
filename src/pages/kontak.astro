@@ -1,0 +1,125 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import BookingWhatsAppForm from '../components/BookingWhatsAppForm.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import WhatsAppIcon from '../components/WhatsAppIcon.astro';
+import { SITE, buildWhatsAppUrl } from '../data/site';
+---
+
+<BaseLayout
+  title={`Kontak & FAQ | ${SITE.name}`}
+  description="Jadwalkan tuning piano akustik melalui formulir WhatsApp, lihat alamat lengkap di Cibodas Baru Kota Tangerang, dan temukan jawaban pertanyaan umum."
+  currentPath="/kontak"
+>
+  <PageHeader
+    eyebrow="Kontak & FAQ"
+    title="Jadwalkan Kunjungan Tuning Piano Anda"
+    subtitle="Isi formulir penjadwalan untuk mengirim pesan langsung ke WhatsApp, atau hubungi kami untuk menanyakan ketersediaan jadwal dan ongkos transport."
+  />
+
+  <!-- Two-column Booking Form & Direct Contact -->
+  <section class="bg-white py-16 sm:py-20">
+    <div class="mx-auto max-w-6xl px-5 sm:px-8">
+      <div class="grid gap-10 lg:grid-cols-12 lg:items-start">
+        <div class="lg:col-span-7">
+          <BookingWhatsAppForm />
+        </div>
+
+        <aside class="space-y-6 lg:col-span-5">
+          <div class="rounded-2xl border border-[#E6E2DC] bg-[#F6F5F2] p-6 sm:p-8">
+            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[#8C6B3F]">
+              Kontak Langsung
+            </p>
+            <h2 class="mt-2 font-serif text-2xl font-normal text-[#1C1B19]">
+              Hubungi Bapak Sudarwanto
+            </h2>
+            <p class="mt-2 text-sm leading-relaxed text-[#5B5751]">
+              Respon cepat untuk konfirmasi hari, jam kunjungan, dan ongkos transport sesuai jarak lokasi Anda.
+            </p>
+
+            <a
+              href={buildWhatsAppUrl('Halo Bapak Sudarwanto, saya ingin menanyakan jadwal tuning piano.')}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-5 inline-flex w-full items-center justify-center gap-2.5 rounded-xl bg-[#15803D] px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-[#166534]"
+            >
+              <WhatsAppIcon class="h-5 w-5" />
+              <span>Chat WhatsApp: {SITE.phoneDisplay}</span>
+            </a>
+
+            <dl class="mt-6 space-y-4 border-t border-[#E6E2DC] pt-6 text-sm">
+              <div>
+                <dt class="text-xs font-semibold uppercase tracking-[0.1em] text-[#5B5751]">
+                  Nomor Telepon / WhatsApp
+                </dt>
+                <dd class="mt-1 font-medium text-[#1C1B19]">{SITE.phoneDisplay}</dd>
+              </div>
+              <div>
+                <dt class="text-xs font-semibold uppercase tracking-[0.1em] text-[#5B5751]">
+                  Alamat Homebase
+                </dt>
+                <dd class="mt-1 leading-relaxed text-[#1C1B19]">{SITE.address}</dd>
+              </div>
+              <div>
+                <dt class="text-xs font-semibold uppercase tracking-[0.1em] text-[#5B5751]">
+                  Plus Code
+                </dt>
+                <dd class="mt-1 font-medium text-[#1C1B19]">{SITE.plusCode}</dd>
+              </div>
+              <div>
+                <dt class="text-xs font-semibold uppercase tracking-[0.1em] text-[#5B5751]">
+                  Jam Layanan
+                </dt>
+                <dd class="mt-1 leading-relaxed text-[#1C1B19]">{SITE.hours}</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="overflow-hidden rounded-2xl border border-[#E6E2DC] bg-[#F6F5F2]">
+            <iframe
+              src={SITE.mapsEmbedUrl}
+              title="Peta Lokasi Sudarwanto Stemer Piano"
+              class="h-[260px] w-full border-0"
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            ></iframe>
+            <div class="flex items-center justify-between border-t border-[#E6E2DC] bg-white px-5 py-3.5">
+              <span class="text-xs font-medium text-[#5B5751]">Cibodas Baru, Kota Tangerang</span>
+              <a
+                href={SITE.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-xs font-semibold text-[#8C6B3F] hover:underline"
+              >
+                Buka di Google Maps
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section id="faq" class="border-t border-[#E6E2DC] bg-[#F6F5F2] py-16 sm:py-24">
+    <div class="mx-auto max-w-4xl px-5 sm:px-8">
+      <div class="text-center">
+        <p class="text-sm font-medium text-[#8C6B3F]">
+          Pertanyaan umum
+        </p>
+        <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-normal tracking-tight text-[#1C1B19]">
+          Seputar Tuning Piano dengan Pendengaran
+        </h2>
+        <p class="mx-auto mt-3 max-w-2xl text-sm sm:text-base leading-relaxed text-[#5B5751]">
+          Informasi praktis mengenai durasi pengerjaan, frekuensi tuning, persiapan ruangan, hingga cara penjadwalan kunjungan ke area Jadetabek.
+        </p>
+      </div>
+
+      <div class="mt-10">
+        <FaqAccordion />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,287 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PricingCards from '../components/PricingCards.astro';
+import WhatsAppIcon from '../components/WhatsAppIcon.astro';
+import { SITE, GALLERY_ITEMS, buildWhatsAppUrl } from '../data/site';
+
+const previewGallery = GALLERY_ITEMS.slice(0, 3);
+
+const bookingSteps = [
+  {
+    number: '1',
+    title: 'Hubungi via WhatsApp',
+    description:
+      'Kirimkan jenis piano (Upright atau Grand), lokasi rumah, dan pilihan waktu kunjungan yang diinginkan.',
+  },
+  {
+    number: '2',
+    title: 'Konfirmasi jadwal dan transport',
+    description:
+      'Kami mengonfirmasi ketersediaan waktu serta rincian ongkos transport dari Cibodas Baru, Kota Tangerang sejak awal.',
+  },
+  {
+    number: '3',
+    title: 'Penyetelan dengan pendengaran',
+    description:
+      'Penyetelan dilakukan langsung di lokasi Anda dengan pendengaran terlatih hingga nada kembali jernih dan selaras.',
+  },
+];
+
+const areaHighlights = ['Kota Tangerang', 'Tangerang Selatan', 'Jakarta', 'Depok', 'Bekasi'];
+---
+
+<BaseLayout
+  title={`${SITE.name} — Tuning Piano Akustik dengan Pendengaran di Jadetabek`}
+  description="Jasa tuning piano akustik dengan pendengaran untuk Upright dan Grand Piano di wilayah Jadetabek. Berbasis di Cibodas Baru, Kota Tangerang. Harga transparan di luar ongkos transport."
+  currentPath="/"
+>
+  <!-- Hero Section -->
+  <section class="border-b border-border-subtle bg-surface">
+    <div class="container-page py-12 sm:py-16 lg:py-20">
+      <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+        <div class="hero-reveal lg:col-span-6">
+          <h1 class="font-serif text-4xl leading-[1.12] tracking-tight text-ink sm:text-5xl">
+            Tuning piano akustik dengan pendengaran
+          </h1>
+
+          <p class="mt-5 max-w-xl text-base leading-relaxed text-ink-muted sm:text-[17px]">
+            Mengembalikan kejernihan nada dan harmoni alami piano akustik Anda secara teliti melalui penyetelan telinga (<em>tuning by ear</em>). Melayani kunjungan ke rumah, studio, atau ruang musik di wilayah Jadetabek.
+          </p>
+
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <a
+              href={buildWhatsAppUrl('Halo Sudarwanto Stemer Piano, saya ingin menjadwalkan tuning piano akustik. Mohon informasi jadwal dan estimasi transport.')}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-whatsapp px-6 py-3.5 text-sm"
+            >
+              <WhatsAppIcon class="h-4 w-4 shrink-0" />
+              <span>Jadwalkan via WhatsApp</span>
+            </a>
+            <a
+              href="/layanan"
+              class="btn-secondary px-6 py-3.5 text-sm"
+            >
+              <span>Lihat layanan dan harga</span>
+            </a>
+          </div>
+
+          <p class="mt-6 text-sm text-ink-muted">
+            Upright Piano <strong class="font-semibold text-ink">Rp 350.000</strong> dan Grand Piano <strong class="font-semibold text-ink">Rp 500.000</strong>, di luar ongkos transport.
+          </p>
+        </div>
+
+        <div class="hero-reveal-delayed lg:col-span-6">
+          <div class="overflow-hidden rounded-2xl border border-border-subtle bg-surface-warm">
+            <img
+              src="/images/hero-piano.png"
+              alt="Piano akustik di ruang keluarga modern yang tenang dan terang"
+              class="aspect-[16/10] w-full object-cover sm:aspect-[16/11]"
+            />
+          </div>
+          <p class="mt-3 text-xs leading-relaxed text-ink-muted">
+            Berbasis di Cibodas Baru, Kota Tangerang. {SITE.hours}.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quiet Principles Strip -->
+  <section class="border-b border-border-subtle bg-surface-warm">
+    <div class="container-page py-8">
+      <div class="grid grid-cols-1 gap-6 sm:grid-cols-3 sm:gap-8">
+        <div>
+          <p class="text-sm font-semibold text-ink">Tuning murni dengan pendengaran</p>
+          <p class="mt-1 text-sm leading-relaxed text-ink-muted">
+            Penyetelan dilakukan secara teliti untuk harmoni dan resonansi alami setiap nada.
+          </p>
+        </div>
+        <div>
+          <p class="text-sm font-semibold text-ink">Biaya jelas sebelum berangkat</p>
+          <p class="mt-1 text-sm leading-relaxed text-ink-muted">
+            Tarif dasar transparan per sesi, ongkos transport dikonfirmasi sesuai jarak lokasi.
+          </p>
+        </div>
+        <div>
+          <p class="text-sm font-semibold text-ink">Koordinasi langsung via WhatsApp</p>
+          <p class="mt-1 text-sm leading-relaxed text-ink-muted">
+            Atur jadwal kunjungan dengan mudah melalui {SITE.phoneDisplay}.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Preview -->
+  <section class="bg-surface py-16 sm:py-20">
+    <div class="container-page">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div class="max-w-2xl">
+          <h2 class="font-serif text-3xl tracking-tight text-ink sm:text-4xl">
+            Tarif tuning transparan
+          </h2>
+          <p class="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">
+            Khusus melayani penyetelan piano akustik Upright dan Grand dengan pendengaran agar karakter suara kembali bersih dan nyaman dimainkan.
+          </p>
+        </div>
+        <a
+          href="/layanan"
+          class="inline-flex shrink-0 items-center text-sm font-semibold text-accent transition-colors hover:text-ink"
+        >
+          Detail proses dan persiapan
+        </a>
+      </div>
+
+      <div class="mt-10">
+        <PricingCards compact={true} />
+      </div>
+    </div>
+  </section>
+
+  <!-- 3-Step Booking Sequence (hairline editorial ledger) -->
+  <section class="border-y border-border-subtle bg-surface-warm py-16 sm:py-20">
+    <div class="container-page">
+      <div class="max-w-2xl">
+        <h2 class="font-serif text-3xl tracking-tight text-ink sm:text-4xl">
+          Alur penjadwalan
+        </h2>
+        <p class="mt-2 text-sm leading-relaxed text-ink-muted sm:text-base">
+          Tiga langkah sederhana dari pesan WhatsApp sampai sesi tuning selesai di tempat Anda.
+        </p>
+      </div>
+
+      <ol class="mt-10 grid grid-cols-1 divide-y divide-border-subtle border-y border-border-subtle md:grid-cols-3 md:divide-x md:divide-y-0">
+        {bookingSteps.map((step) => (
+          <li class="py-7 md:px-7 md:py-8 md:first:pl-0 md:last:pr-0">
+            <span class="font-serif text-3xl text-accent">{step.number}</span>
+            <h3 class="mt-3 text-lg font-semibold text-ink">{step.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-muted">{step.description}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Gallery Preview -->
+  <section class="bg-surface py-16 sm:py-20">
+    <div class="container-page">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div class="max-w-2xl">
+          <h2 class="font-serif text-3xl tracking-tight text-ink sm:text-4xl">
+            Sekilas instrumen dan suasana kerja
+          </h2>
+        </div>
+        <a
+          href="/galeri"
+          class="inline-flex shrink-0 items-center text-sm font-semibold text-accent transition-colors hover:text-ink"
+        >
+          Lihat semua foto
+        </a>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {previewGallery.map((item) => (
+          <a
+            href="/galeri"
+            class="group overflow-hidden rounded-2xl border border-border-subtle bg-surface-warm transition-colors hover:border-accent/50"
+          >
+            <div class="aspect-[4/3] overflow-hidden">
+              <img
+                src={item.src}
+                alt={item.alt}
+                class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                loading="lazy"
+              />
+            </div>
+            <div class="bg-surface p-5">
+              <p class="text-xs font-medium text-accent">
+                {item.category}
+              </p>
+              <h3 class="mt-1 text-base font-semibold text-ink transition-colors group-hover:text-accent">
+                {item.title}
+              </h3>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Homebase & Area Layanan Teaser -->
+  <section class="border-t border-border-subtle bg-surface-warm py-16 sm:py-20">
+    <div class="container-page">
+      <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-6">
+          <div class="overflow-hidden rounded-2xl border border-border-subtle bg-surface">
+            <img
+              src="/images/tuning-by-ear.png"
+              alt="Proses tuning piano akustik dengan pendengaran secara teliti"
+              class="aspect-[4/3] w-full object-cover"
+              loading="lazy"
+            />
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <h2 class="font-serif text-3xl tracking-tight text-ink sm:text-4xl">
+            Berbasis di Cibodas Baru, Kota Tangerang
+          </h2>
+          <p class="mt-4 text-sm leading-relaxed text-ink-muted sm:text-base">
+            Melayani kunjungan tuning piano akustik ke rumah dan studio di wilayah Jadetabek. Ongkos transport dihitung wajar berdasarkan jarak dari alamat basis kami.
+          </p>
+
+          <p class="mt-5 rounded-xl border border-border-subtle bg-surface px-4 py-3.5 text-sm leading-relaxed text-ink">
+            {SITE.address}
+          </p>
+
+          <div class="mt-5 flex flex-wrap gap-2">
+            {areaHighlights.map((area) => (
+              <span class="rounded-full border border-border-subtle bg-surface px-3.5 py-1.5 text-xs font-medium text-ink-muted">
+                {area}
+              </span>
+            ))}
+          </div>
+
+          <div class="mt-7 flex flex-wrap items-center gap-3">
+            <a
+              href="/area-layanan"
+              class="btn-secondary px-5 py-3 text-sm"
+            >
+              Lihat peta dan area layanan
+            </a>
+            <a
+              href="/tentang"
+              class="inline-flex items-center justify-center px-3 py-3 text-sm font-semibold text-accent transition-colors hover:text-ink"
+            >
+              Kenali Sudarwanto Stemer Piano
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bottom CTA Strip -->
+  <section class="bg-ink py-14 sm:py-16">
+    <div class="container-page flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+      <div class="max-w-xl">
+        <h2 class="font-serif text-2xl tracking-tight text-white sm:text-3xl">
+          Siap mengembalikan kejernihan nada piano Anda?
+        </h2>
+        <p class="mt-2 text-sm leading-relaxed text-white/75 sm:text-base">
+          Hubungi kami lewat WhatsApp untuk menanyakan jadwal kosong dan estimasi ongkos transport ke lokasi Anda di Jadetabek.
+        </p>
+      </div>
+      <a
+        href={buildWhatsAppUrl('Halo Sudarwanto Stemer Piano, saya ingin bertanya jadwal tuning piano di lokasi saya.')}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-whatsapp shrink-0 px-6 py-3.5 text-sm focus-visible:outline-offset-2 focus-visible:ring-offset-ink"
+      >
+        <WhatsAppIcon class="h-4 w-4 shrink-0" />
+        <span>Chat WhatsApp sekarang</span>
+      </a>
+    </div>
+  </section>
+</BaseLayout>
