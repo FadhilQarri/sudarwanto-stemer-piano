@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import InteractivePiano from '../components/InteractivePiano.astro';
 import PricingCards from '../components/PricingCards.astro';
 import WhatsAppIcon from '../components/WhatsAppIcon.astro';
 import { SITE, GALLERY_ITEMS, buildWhatsAppUrl } from '../data/site';
@@ -63,18 +64,12 @@ const bookingSteps = [
         </div>
       </div>
 
-      <!-- Wide Architectural Hero Photo -->
+      <!-- Interactive Acoustic Piano Banner -->
       <div class="mt-10 sm:mt-12">
-        <div class="overflow-hidden rounded-lg bg-surface-subtle">
-          <img
-            src="/images/hero-piano.png"
-            alt="Piano akustik di ruang keluarga yang tenang dengan pencahayaan alami"
-            class="aspect-[16/9] w-full object-cover sm:aspect-[21/10]"
-          />
-        </div>
+        <InteractivePiano />
 
         <!-- Crisp 1px Fact Rail -->
-        <dl class="mt-0 grid grid-cols-2 divide-y divide-border-hairline border-b border-border-hairline sm:grid-cols-4 sm:divide-x sm:divide-y-0">
+        <dl class="mt-6 grid grid-cols-2 divide-y divide-border-hairline border-y border-border-hairline sm:grid-cols-4 sm:divide-x sm:divide-y-0">
           <div class="py-4 pr-4 sm:px-5 sm:first:pl-0">
             <dt class="text-xs text-ink-soft">Upright piano</dt>
             <dd class="mt-1 text-base font-bold text-ink tabular-nums">Rp 350.000</dd>
