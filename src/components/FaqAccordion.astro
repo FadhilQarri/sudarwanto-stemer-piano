@@ -2,20 +2,20 @@
 import { FAQS } from '../data/site';
 ---
 
-<div class="divide-y divide-border-hairline border-y border-border-hairline">
+<div class="divide-y divide-ink border-y border-ink">
   {FAQS.map((item, idx) => (
     <details class="group" open={idx === 0}>
-      <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-left text-base font-semibold text-ink transition-colors hover:text-ink-muted">
+      <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 text-left text-base font-bold text-ink transition-colors hover:bg-surface-subtle sm:px-8">
         <span>{item.question}</span>
         <span
-          class="relative flex h-5 w-5 shrink-0 items-center justify-center text-ink-soft"
+          class="flex h-7 w-7 shrink-0 items-center justify-center border border-ink text-sm font-bold leading-none text-ink group-open:bg-ink group-open:text-white"
           aria-hidden="true"
         >
-          <span class="block h-0.5 w-3.5 bg-current transition-transform duration-200"></span>
-          <span class="absolute block h-3.5 w-0.5 bg-current transition-transform duration-200 group-open:rotate-90 group-open:opacity-0"></span>
+          <span class="group-open:hidden">+</span>
+          <span class="hidden group-open:inline">−</span>
         </span>
       </summary>
-      <div class="pb-5 pr-8 text-sm leading-relaxed text-ink-muted sm:text-[15px]">
+      <div class="border-t border-border-light bg-surface-subtle px-6 py-5 text-sm leading-relaxed text-ink-muted sm:px-8 sm:text-[15px]">
         {item.answer}
       </div>
     </details>

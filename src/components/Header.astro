@@ -21,94 +21,51 @@ const waUrl = buildWhatsAppUrl('Halo Pak Sudarwanto, saya mau tanya jadwal stem 
 
 <header
   class:list={[
-    'sticky top-0 z-40 border-b backdrop-blur-md',
+    'sticky top-0 z-40 border-b',
     isStage
-      ? 'border-white/10 bg-stage/95 text-white'
-      : 'border-border-hairline bg-surface/95 text-ink',
+      ? 'border-white/25 bg-stage text-white'
+      : 'border-ink bg-surface text-ink',
   ]}
 >
-  <div class="container-page flex h-16 items-center justify-between gap-4">
+  <div class="flex h-16 w-full items-stretch justify-between">
+    <!-- Brand Cell -->
     <a
       href="/"
       class:list={[
-        'flex min-w-0 items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-4',
-        isStage ? 'focus-visible:outline-white' : 'focus-visible:outline-ink',
+        'flex min-w-0 items-center gap-3 border-r px-4 sm:px-6',
+        isStage ? 'border-white/25 focus-visible:outline-white' : 'border-ink focus-visible:outline-ink',
       ]}
       aria-label={`${SITE.name} — Beranda`}
     >
-      <svg class="h-8 w-8 shrink-0" viewBox="0 0 64 64" aria-hidden="true">
-        <rect
-          width="64"
-          height="64"
-          rx="12"
-          fill={isStage ? '#FCFCFB' : '#141413'}
-        />
-        <rect
-          x="14"
-          y="18"
-          width="36"
-          height="28"
-          rx="3"
-          fill={isStage ? '#141413' : '#FCFCFB'}
-        />
-        <line
-          x1="26"
-          y1="18"
-          x2="26"
-          y2="46"
-          stroke={isStage ? '#FCFCFB' : '#141413'}
-          stroke-width="1.6"
-        />
-        <line
-          x1="38"
-          y1="18"
-          x2="38"
-          y2="46"
-          stroke={isStage ? '#FCFCFB' : '#141413'}
-          stroke-width="1.6"
-        />
-        <rect
-          x="22"
-          y="18"
-          width="8"
-          height="17"
-          rx="1"
-          fill={isStage ? '#FCFCFB' : '#141413'}
-        />
-        <rect
-          x="34"
-          y="18"
-          width="8"
-          height="17"
-          rx="1"
-          fill={isStage ? '#FCFCFB' : '#141413'}
-        />
+      <svg class="h-7 w-7 shrink-0" viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" fill={isStage ? '#FFFFFF' : '#0A0A0A'} />
+        <rect x="10" y="14" width="44" height="36" fill={isStage ? '#0A0A0A' : '#FFFFFF'} />
+        <line x1="24.6" y1="14" x2="24.6" y2="50" stroke={isStage ? '#FFFFFF' : '#0A0A0A'} stroke-width="2" />
+        <line x1="39.4" y1="14" x2="39.4" y2="50" stroke={isStage ? '#FFFFFF' : '#0A0A0A'} stroke-width="2" />
+        <rect x="19.5" y="14" width="10" height="22" fill={isStage ? '#FFFFFF' : '#0A0A0A'} />
+        <rect x="34.5" y="14" width="10" height="22" fill={isStage ? '#FFFFFF' : '#0A0A0A'} />
       </svg>
-      <span
-        class:list={[
-          'truncate text-sm font-bold tracking-tight sm:text-[15px]',
-          isStage ? 'text-white' : 'text-ink',
-        ]}
-      >
+      <span class="truncate text-sm font-bold tracking-tight sm:text-[15px]">
         {SITE.name}
       </span>
     </a>
 
-    <nav class="hidden items-center gap-1 lg:flex" aria-label="Navigasi utama">
+    <!-- Boxed Grid Nav Cells (Desktop) -->
+    <nav class="hidden flex-1 items-stretch justify-end lg:flex" aria-label="Navigasi utama">
       {NAV_LINKS.map((link) => {
         const isActive = activePath === normalizePath(link.href);
         return (
           <a
             href={link.href}
             class:list={[
-              'rounded-md px-3 py-1.5 text-sm transition-colors',
+              'flex items-center border-l px-5 text-sm font-medium transition-colors',
               isStage
                 ? isActive
-                  ? 'font-semibold text-white underline decoration-white decoration-2 underline-offset-[14px]'
-                  : 'font-medium text-white/65 hover:text-white'
+                  ? 'border-white/25 bg-white text-ink font-semibold'
+                  : 'border-white/25 text-white/80 hover:bg-white hover:text-ink'
                 : isActive
-                  ? 'font-semibold text-ink underline decoration-ink decoration-2 underline-offset-[14px]'
-                  : 'font-medium text-ink-muted hover:text-ink',
+                  ? 'border-ink bg-ink text-white font-semibold'
+                  : 'border-ink text-ink hover:bg-ink hover:text-white',
             ]}
             aria-current={isActive ? 'page' : undefined}
           >
@@ -118,12 +75,18 @@ const waUrl = buildWhatsAppUrl('Halo Pak Sudarwanto, saya mau tanya jadwal stem 
       })}
     </nav>
 
-    <div class="flex items-center gap-2">
+    <!-- WhatsApp Cell & Mobile Toggle -->
+    <div class="flex items-stretch">
       <a
         href={waUrl}
         target="_blank"
         rel="noopener noreferrer"
-        class="btn-whatsapp hidden px-4 py-2 text-sm tabular-nums sm:inline-flex"
+        class:list={[
+          'hidden items-center gap-2 border-l px-5 text-sm font-semibold transition-colors sm:inline-flex',
+          isStage
+            ? 'border-white/25 bg-white text-ink hover:bg-ink hover:text-white'
+            : 'border-ink bg-ink text-white hover:bg-white hover:text-ink',
+        ]}
       >
         <WhatsAppIcon class="h-4 w-4" />
         <span>WhatsApp</span>
@@ -133,49 +96,48 @@ const waUrl = buildWhatsAppUrl('Halo Pak Sudarwanto, saya mau tanya jadwal stem 
         type="button"
         id="mobile-menu-toggle"
         class:list={[
-          'inline-flex h-10 w-10 items-center justify-center rounded-md border transition-colors lg:hidden',
+          'inline-flex w-16 items-center justify-center border-l transition-colors lg:hidden',
           isStage
-            ? 'border-white/20 bg-white/5 text-white hover:bg-white/10'
-            : 'border-border-hairline bg-surface text-ink hover:bg-surface-subtle',
+            ? 'border-white/25 bg-stage text-white hover:bg-white hover:text-ink'
+            : 'border-ink bg-surface text-ink hover:bg-ink hover:text-white',
         ]}
         aria-label="Buka menu navigasi"
         aria-expanded="false"
         aria-controls="mobile-menu-panel"
       >
-        <svg id="icon-menu-open" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <svg id="icon-menu-open" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
           <path d="M4 7h16M4 12h16M4 17h16" />
         </svg>
-        <svg id="icon-menu-close" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <svg id="icon-menu-close" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
           <path d="M6 6l12 12M18 6L6 18" />
         </svg>
       </button>
     </div>
   </div>
 
+  <!-- Mobile Boxed Grid Menu -->
   <div
     id="mobile-menu-panel"
     class:list={[
       'hidden border-t lg:hidden',
-      isStage
-        ? 'border-white/10 bg-stage text-white'
-        : 'border-border-hairline bg-surface text-ink',
+      isStage ? 'border-white/25 bg-stage text-white' : 'border-ink bg-surface text-ink',
     ]}
   >
-    <nav class="container-page flex flex-col gap-1 py-4" aria-label="Navigasi seluler">
+    <nav class="grid grid-cols-2" aria-label="Navigasi seluler">
       {NAV_LINKS.map((link) => {
         const isActive = activePath === normalizePath(link.href);
         return (
           <a
             href={link.href}
             class:list={[
-              'rounded-md px-3 py-2.5 text-sm transition-colors',
+              'border-b border-r px-4 py-3.5 text-sm font-medium transition-colors',
               isStage
                 ? isActive
-                  ? 'bg-white/10 font-semibold text-white'
-                  : 'font-medium text-white/70 hover:bg-white/5 hover:text-white'
+                  ? 'border-white/25 bg-white text-ink font-semibold'
+                  : 'border-white/25 text-white hover:bg-white hover:text-ink'
                 : isActive
-                  ? 'bg-surface-subtle font-semibold text-ink'
-                  : 'font-medium text-ink-muted hover:bg-surface-subtle/70 hover:text-ink',
+                  ? 'border-ink bg-ink text-white font-semibold'
+                  : 'border-ink text-ink hover:bg-ink hover:text-white',
             ]}
             aria-current={isActive ? 'page' : undefined}
           >
@@ -183,17 +145,20 @@ const waUrl = buildWhatsAppUrl('Halo Pak Sudarwanto, saya mau tanya jadwal stem 
           </a>
         );
       })}
-      <div class:list={['mt-2 border-t pt-3', isStage ? 'border-white/10' : 'border-border-hairline']}>
-        <a
-          href={waUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn-whatsapp w-full px-4 py-2.5 text-sm tabular-nums"
-        >
-          <WhatsAppIcon class="h-4 w-4" />
-          <span>WhatsApp {SITE.phoneDisplay}</span>
-        </a>
-      </div>
+      <a
+        href={waUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class:list={[
+          'col-span-2 flex items-center justify-center gap-2 px-4 py-3.5 text-sm font-semibold tabular-nums transition-colors',
+          isStage
+            ? 'bg-white text-ink hover:bg-surface-subtle'
+            : 'bg-ink text-white hover:bg-ink-muted',
+        ]}
+      >
+        <WhatsAppIcon class="h-4 w-4" />
+        <span>WhatsApp {SITE.phoneDisplay}</span>
+      </a>
     </nav>
   </div>
 </header>

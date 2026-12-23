@@ -15,13 +15,13 @@ const cities = [
 ];
 ---
 
-<div class="border-t border-border-hairline pt-6 sm:border sm:border-border-hairline sm:rounded-lg sm:bg-surface sm:p-8">
-  <div class="mb-6">
+<div class="bg-surface p-6 sm:p-10 lg:p-12">
+  <div class="mb-6 border-b border-ink pb-4">
     <h2 class="text-xl font-bold tracking-tight text-ink sm:text-2xl">
       Pesan jadwal via WhatsApp
     </h2>
     <p class="mt-1.5 text-sm leading-relaxed text-ink-muted">
-      Isi singkat data di bawah, nanti pesan otomatis terbuka ke nomor <span class="font-medium text-ink tabular-nums">{SITE.phoneDisplay}</span>.
+      Isi singkat data di bawah, nanti pesan otomatis terbuka ke nomor <span class="font-semibold text-ink tabular-nums">{SITE.phoneDisplay}</span>.
     </p>
   </div>
 
@@ -32,7 +32,7 @@ const cities = [
     novalidate
   >
     <div>
-      <label for="booking-name" class="block text-sm font-medium text-ink">
+      <label for="booking-name" class="block text-sm font-semibold text-ink">
         Nama
       </label>
       <input
@@ -43,20 +43,20 @@ const cities = [
         maxlength="80"
         autocomplete="name"
         placeholder="Contoh: Ibu Rina / Pak Budi"
-        class="mt-1.5 block w-full rounded-md border border-border-hairline bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-soft/70 transition focus:border-ink focus:outline-none focus:ring-1 focus:ring-ink"
+        class="mt-1.5 block w-full border border-ink bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-soft/70 focus:bg-surface-subtle focus:outline-none focus:ring-1 focus:ring-ink"
       />
     </div>
 
     <div class="grid gap-4 sm:grid-cols-2">
       <div>
-        <label for="booking-piano" class="block text-sm font-medium text-ink">
+        <label for="booking-piano" class="block text-sm font-semibold text-ink">
           Jenis piano
         </label>
         <select
           id="booking-piano"
           name="pianoType"
           required
-          class="mt-1.5 block w-full rounded-md border border-border-hairline bg-surface px-3.5 py-2.5 text-sm text-ink transition focus:border-ink focus:outline-none focus:ring-1 focus:ring-ink"
+          class="mt-1.5 block w-full border border-ink bg-surface px-3.5 py-2.5 text-sm text-ink focus:bg-surface-subtle focus:outline-none focus:ring-1 focus:ring-ink"
         >
           {SERVICES.map((service) => (
             <option
@@ -71,14 +71,14 @@ const cities = [
       </div>
 
       <div>
-        <label for="booking-city" class="block text-sm font-medium text-ink">
+        <label for="booking-city" class="block text-sm font-semibold text-ink">
           Kota / wilayah
         </label>
         <select
           id="booking-city"
           name="city"
           required
-          class="mt-1.5 block w-full rounded-md border border-border-hairline bg-surface px-3.5 py-2.5 text-sm text-ink transition focus:border-ink focus:outline-none focus:ring-1 focus:ring-ink"
+          class="mt-1.5 block w-full border border-ink bg-surface px-3.5 py-2.5 text-sm text-ink focus:bg-surface-subtle focus:outline-none focus:ring-1 focus:ring-ink"
         >
           {cities.map((city) => (
             <option value={city}>{city}</option>
@@ -88,7 +88,7 @@ const cities = [
     </div>
 
     <div>
-      <label for="booking-address" class="block text-sm font-medium text-ink">
+      <label for="booking-address" class="block text-sm font-semibold text-ink">
         Alamat / area singkat
       </label>
       <input
@@ -99,12 +99,12 @@ const cities = [
         maxlength="160"
         autocomplete="street-address"
         placeholder="Contoh: Banjar Wijaya, Cipondoh"
-        class="mt-1.5 block w-full rounded-md border border-border-hairline bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-soft/70 transition focus:border-ink focus:outline-none focus:ring-1 focus:ring-ink"
+        class="mt-1.5 block w-full border border-ink bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-soft/70 focus:bg-surface-subtle focus:outline-none focus:ring-1 focus:ring-ink"
       />
     </div>
 
     <div>
-      <label for="booking-schedule" class="block text-sm font-medium text-ink">
+      <label for="booking-schedule" class="block text-sm font-semibold text-ink">
         Hari / jam yang diinginkan
       </label>
       <input
@@ -114,12 +114,12 @@ const cities = [
         required
         maxlength="100"
         placeholder="Contoh: Sabtu pagi jam 10.00 WIB"
-        class="mt-1.5 block w-full rounded-md border border-border-hairline bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-soft/70 transition focus:border-ink focus:outline-none focus:ring-1 focus:ring-ink"
+        class="mt-1.5 block w-full border border-ink bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-soft/70 focus:bg-surface-subtle focus:outline-none focus:ring-1 focus:ring-ink"
       />
     </div>
 
     <div>
-      <label for="booking-notes" class="block text-sm font-medium text-ink">
+      <label for="booking-notes" class="block text-sm font-semibold text-ink">
         Catatan <span class="font-normal text-ink-soft">(opsional)</span>
       </label>
       <textarea
@@ -128,15 +128,15 @@ const cities = [
         rows="3"
         maxlength="300"
         placeholder="Contoh: merek piano atau terakhir kali disetem"
-        class="mt-1.5 block w-full resize-none rounded-md border border-border-hairline bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-soft/70 transition focus:border-ink focus:outline-none focus:ring-1 focus:ring-ink"
+        class="mt-1.5 block w-full resize-none border border-ink bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-soft/70 focus:bg-surface-subtle focus:outline-none focus:ring-1 focus:ring-ink"
       ></textarea>
     </div>
 
-    <div class="border-y border-border-hairline py-4">
+    <div class="border border-ink bg-surface-subtle p-4">
       <div class="flex items-baseline justify-between gap-4">
         <div>
           <p class="text-xs text-ink-soft">Tarif dasar tuning</p>
-          <p id="booking-preview-label" class="text-sm font-semibold text-ink">
+          <p id="booking-preview-label" class="text-sm font-bold text-ink">
             {SERVICES[0].name}
           </p>
         </div>
@@ -149,9 +149,9 @@ const cities = [
       </p>
     </div>
 
-    <p id="booking-error" class="hidden rounded-md border border-red-200 bg-red-50 px-3 py-2 text-xs font-medium text-red-700" role="alert"></p>
+    <p id="booking-error" class="hidden border border-ink bg-ink px-3.5 py-2.5 text-xs font-semibold text-white" role="alert"></p>
 
-    <button type="submit" class="btn-whatsapp w-full cursor-pointer px-5 py-3 text-sm">
+    <button type="submit" class="btn-whatsapp w-full cursor-pointer px-5 py-3.5 text-sm">
       <WhatsAppIcon class="h-4 w-4 shrink-0" />
       <span>Lanjut ke WhatsApp</span>
     </button>

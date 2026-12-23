@@ -6,71 +6,72 @@ const year = new Date().getFullYear();
 const waUrl = buildWhatsAppUrl('Halo Pak Sudarwanto, saya mau tanya jadwal stem piano.');
 ---
 
-<footer class="border-t border-border-hairline bg-surface-subtle text-ink">
-  <div class="container-page py-12 lg:py-16">
-    <div class="grid gap-10 md:grid-cols-12">
-      <div class="md:col-span-5">
-        <a href="/" class="inline-flex items-center gap-2.5">
-          <svg class="h-7 w-7 shrink-0" viewBox="0 0 64 64" aria-hidden="true">
-            <rect width="64" height="64" rx="12" fill="#141413" />
-            <rect x="14" y="18" width="36" height="28" rx="3" fill="#FCFCFB" />
-            <line x1="26" y1="18" x2="26" y2="46" stroke="#141413" stroke-width="1.6" />
-            <line x1="38" y1="18" x2="38" y2="46" stroke="#141413" stroke-width="1.6" />
-            <rect x="22" y="18" width="8" height="17" rx="1" fill="#141413" />
-            <rect x="34" y="18" width="8" height="17" rx="1" fill="#141413" />
-          </svg>
-          <span class="text-sm font-bold tracking-tight text-ink">{SITE.name}</span>
-        </a>
-        <p class="mt-4 max-w-sm text-sm leading-relaxed text-ink-muted">
-          Jasa stem piano akustik panggilan dengan pendengaran untuk rumah, studio, dan sekolah musik di Jadetabek.
-        </p>
-        <a
-          href={waUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn-whatsapp mt-5 px-4 py-2.5 text-sm tabular-nums"
-        >
-          <WhatsAppIcon class="h-4 w-4" />
-          <span>WhatsApp {SITE.phoneDisplay}</span>
-        </a>
-      </div>
+<footer class="border-t border-ink bg-surface text-ink">
+  <div class="grid grid-cols-1 md:grid-cols-12">
+    <div class="border-b border-ink p-6 sm:p-10 md:col-span-5 md:border-r">
+      <a href="/" class="inline-flex items-center gap-3">
+        <svg class="h-7 w-7 shrink-0" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" fill="#0A0A0A" />
+          <rect x="10" y="14" width="44" height="36" fill="#FFFFFF" />
+          <line x1="24.6" y1="14" x2="24.6" y2="50" stroke="#0A0A0A" stroke-width="2" />
+          <line x1="39.4" y1="14" x2="39.4" y2="50" stroke="#0A0A0A" stroke-width="2" />
+          <rect x="19.5" y="14" width="10" height="22" fill="#0A0A0A" />
+          <rect x="34.5" y="14" width="10" height="22" fill="#0A0A0A" />
+        </svg>
+        <span class="text-sm font-bold tracking-tight text-ink">{SITE.name}</span>
+      </a>
+      <p class="mt-4 max-w-sm text-sm leading-relaxed text-ink-muted">
+        Jasa stem piano akustik panggilan dengan pendengaran untuk rumah, studio, dan sekolah musik di Jadetabek.
+      </p>
+      <a
+        href={waUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-whatsapp mt-6 px-5 py-2.5 text-sm tabular-nums"
+      >
+        <WhatsAppIcon class="h-4 w-4" />
+        <span>WhatsApp {SITE.phoneDisplay}</span>
+      </a>
+    </div>
 
-      <div class="md:col-span-3">
-        <h2 class="text-sm font-semibold text-ink">Halaman</h2>
-        <ul class="mt-3 space-y-2 text-sm">
-          {NAV_LINKS.map((link) => (
-            <li>
-              <a href={link.href} class="text-ink-muted transition-colors hover:text-ink">
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <div class="md:col-span-4">
-        <h2 class="text-sm font-semibold text-ink">Alamat rumah</h2>
-        <address class="mt-3 space-y-2 text-sm not-italic leading-relaxed text-ink-muted">
-          <p class="text-ink">{SITE.address}</p>
-          <p class="tabular-nums text-ink-soft">Plus Code: {SITE.plusCode}</p>
-          <p>{SITE.hours}</p>
-          <p class="pt-1">
+    <div class="border-b border-ink p-6 sm:p-10 md:col-span-3 md:border-r">
+      <h2 class="text-sm font-bold text-ink">Halaman</h2>
+      <ul class="mt-4 divide-y divide-border-light border-y border-border-light text-sm">
+        {NAV_LINKS.map((link) => (
+          <li>
             <a
-              href={SITE.mapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="font-medium text-ink underline decoration-border-hairline underline-offset-4 transition-colors hover:decoration-ink"
+              href={link.href}
+              class="block py-2 text-ink-muted transition-colors hover:text-ink hover:underline underline-offset-4"
             >
-              Buka di Google Maps
+              {link.label}
             </a>
-          </p>
-        </address>
-      </div>
+          </li>
+        ))}
+      </ul>
     </div>
 
-    <div class="mt-12 flex flex-col gap-2 border-t border-border-hairline pt-6 text-xs text-ink-soft sm:flex-row sm:items-center sm:justify-between">
-      <p>&copy; {year} {SITE.name}</p>
-      <p>{SITE.serviceAreaSummary}</p>
+    <div class="border-b border-ink p-6 sm:p-10 md:col-span-4">
+      <h2 class="text-sm font-bold text-ink">Alamat rumah</h2>
+      <address class="mt-4 space-y-2.5 text-sm not-italic leading-relaxed text-ink-muted">
+        <p class="font-medium text-ink">{SITE.address}</p>
+        <p class="tabular-nums text-ink-soft">Plus Code: {SITE.plusCode}</p>
+        <p>{SITE.hours}</p>
+        <p class="pt-2">
+          <a
+            href={SITE.mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-secondary px-4 py-2 text-xs"
+          >
+            Buka di Google Maps
+          </a>
+        </p>
+      </address>
     </div>
+  </div>
+
+  <div class="flex flex-col gap-2 px-6 py-4 text-xs text-ink-soft sm:flex-row sm:items-center sm:justify-between sm:px-10">
+    <p>&copy; {year} {SITE.name}</p>
+    <p>{SITE.serviceAreaSummary}</p>
   </div>
 </footer>

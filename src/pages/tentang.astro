@@ -6,16 +6,19 @@ import { SITE, buildWhatsAppUrl } from '../data/site';
 
 const principles = [
   {
+    number: '01',
     title: 'Dikerjakan dengan pendengaran',
     description:
       'Setiap senar diselaraskan lewat telinga langsung sampai getaran nadanya tenang, menyatu di unison, dan enak didengar saat dimainkan dalam akor.',
   },
   {
+    number: '02',
     title: 'Tarif jelas sejak awal',
     description:
       'Upright piano Rp 350.000 dan grand piano Rp 500.000 di luar ongkos transport. Nominal transport dari Cibodas Baru kami kabarkan sebelum jadwal disepakati.',
   },
   {
+    number: '03',
     title: 'Dikerjakan pelan dan sopan',
     description:
       'Tidak terburu-buru. Hari dan jam kunjungan diatur lewat WhatsApp supaya sesuai waktu Anda di rumah maupun studio.',
@@ -33,81 +36,73 @@ const principles = [
     subtitle="Jasa stem piano akustik panggilan dengan pendengaran, berangkat dari Cibodas Baru, Kota Tangerang."
   />
 
-  <section class="bg-surface py-14 sm:py-20">
-    <div class="container-page">
-      <div class="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
-        <div class="lg:col-span-6">
-          <div class="overflow-hidden rounded-lg bg-surface-subtle">
-            <img
-              src="/images/tuning-by-ear.png"
-              alt="Proses stem piano akustik dengan pendengaran langsung"
-              class="aspect-[4/3] w-full object-cover"
-              loading="eager"
-            />
-          </div>
-          <p class="mt-2.5 text-xs text-ink-soft">
-            Penyetelan langsung pada pin tuning menggunakan pendengaran.
-          </p>
-        </div>
+  <section class="grid grid-cols-1 border-b border-ink bg-surface md:grid-cols-12">
+    <div class="flex flex-col border-b border-ink bg-surface-subtle md:col-span-6 md:border-r md:border-b-0">
+      <div class="flex-1 overflow-hidden border-b border-ink">
+        <img
+          src="/images/tuning-by-ear.png"
+          alt="Proses stem piano akustik dengan pendengaran langsung"
+          class="h-full w-full object-cover grayscale"
+          loading="eager"
+        />
+      </div>
+      <p class="p-4 text-xs text-ink-soft sm:px-6">
+        Penyetelan langsung pada pin tuning menggunakan pendengaran.
+      </p>
+    </div>
 
-        <div class="lg:col-span-6">
-          <div class="space-y-4 text-sm leading-relaxed text-ink-muted sm:text-base">
-            <p>
-              <strong class="font-semibold text-ink">{SITE.name}</strong> adalah usaha jasa rumahan milik Bapak Sudarwanto yang fokus khusus pada penyetelan (stem) piano akustik menggunakan pendengaran.
-            </p>
-            <p>
-              Rumah dan titik berangkat berada di <span class="text-ink">{SITE.address}</span>, melayani panggilan untuk piano upright dan grand di area Jakarta, Depok, Tangerang, dan Bekasi.
-            </p>
-            <p>
-              Setiap panggilan dikerjakan langsung oleh Bapak Sudarwanto dalam suasana yang tenang, sehingga getaran antar senar bisa didengarkan secara teliti dari register bas sampai nada paling tinggi.
-            </p>
-          </div>
+    <div class="flex flex-col justify-between p-8 sm:p-12 md:col-span-6 lg:p-14">
+      <div class="space-y-4 text-sm leading-relaxed text-ink-muted sm:text-base">
+        <p>
+          <strong class="font-bold text-ink">{SITE.name}</strong> adalah usaha jasa rumahan milik Bapak Sudarwanto yang fokus khusus pada penyetelan (stem) piano akustik menggunakan pendengaran.
+        </p>
+        <p>
+          Rumah dan titik berangkat berada di <span class="font-medium text-ink">{SITE.address}</span>, melayani panggilan untuk piano upright dan grand di area Jakarta, Depok, Tangerang, dan Bekasi.
+        </p>
+        <p>
+          Setiap panggilan dikerjakan langsung oleh Bapak Sudarwanto dalam suasana yang tenang, sehingga getaran antar senar bisa didengarkan secara teliti dari register bas sampai nada paling tinggi.
+        </p>
+      </div>
 
-          <div class="mt-8 flex flex-wrap gap-3">
-            <a
-              href={buildWhatsAppUrl('Halo Pak Sudarwanto, saya mau tanya jadwal stem piano.')}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-whatsapp px-5 py-3 text-sm tabular-nums"
-            >
-              <WhatsAppIcon class="h-4 w-4 shrink-0" />
-              <span>WhatsApp {SITE.phoneDisplay}</span>
-            </a>
-            <a href="/layanan" class="btn-secondary px-5 py-3 text-sm">
-              Lihat tarif
-            </a>
-          </div>
-        </div>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a
+          href={buildWhatsAppUrl('Halo Pak Sudarwanto, saya mau tanya jadwal stem piano.')}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-whatsapp px-5 py-3 text-sm tabular-nums"
+        >
+          <WhatsAppIcon class="h-4 w-4 shrink-0" />
+          <span>WhatsApp {SITE.phoneDisplay}</span>
+        </a>
+        <a href="/layanan" class="btn-secondary px-5 py-3 text-sm">
+          Lihat tarif
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- Principles as crisp hairline list -->
-  <section class="border-t border-border-hairline bg-surface-subtle py-14 sm:py-20">
-    <div class="container-page">
-      <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
-        <div class="lg:col-span-4">
-          <h2 class="text-2xl font-bold tracking-[-0.025em] text-ink sm:text-3xl">
-            Cara kerja
-          </h2>
-          <p class="mt-2 text-sm leading-relaxed text-ink-muted">
-            Fokus pada satu hal: menyetem piano akustik agar kembali nyaman dimainkan.
-          </p>
-        </div>
+  <section class="border-b border-ink bg-surface">
+    <div class="border-b border-ink px-6 py-8 sm:px-10 lg:px-14">
+      <h2 class="text-2xl font-bold tracking-[-0.025em] text-ink sm:text-3xl">
+        Cara kerja
+      </h2>
+    </div>
 
-        <dl class="divide-y divide-border-hairline border-y border-border-hairline lg:col-span-8">
-          {principles.map((item) => (
-            <div class="grid grid-cols-1 gap-2 py-6 sm:grid-cols-12 sm:gap-6">
-              <dt class="text-base font-semibold text-ink sm:col-span-4">
-                {item.title}
-              </dt>
-              <dd class="text-sm leading-relaxed text-ink-muted sm:col-span-8 sm:text-[15px]">
-                {item.description}
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </div>
+    <div class="grid grid-cols-1 md:grid-cols-3">
+      {principles.map((item, idx) => (
+        <div
+          class:list={[
+            'p-6 sm:p-10',
+            idx < 2 ? 'border-b border-ink md:border-r md:border-b-0' : '',
+          ]}
+        >
+          <span class="inline-block border border-ink px-2 py-0.5 text-xs font-bold tabular-nums text-ink">
+            {item.number}
+          </span>
+          <h3 class="mt-4 text-lg font-bold text-ink">{item.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink-muted">{item.description}</p>
+        </div>
+      ))}
     </div>
   </section>
 </BaseLayout>

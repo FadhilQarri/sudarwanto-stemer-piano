@@ -17,94 +17,88 @@ import { SITE, buildWhatsAppUrl } from '../data/site';
     subtitle="Isi formulir untuk mengirim jadwal ke WhatsApp, atau langsung hubungi nomor di samping."
   />
 
-  <section class="bg-surface py-14 sm:py-16">
-    <div class="container-page">
-      <div class="grid gap-10 lg:grid-cols-12 lg:items-start">
-        <div class="lg:col-span-7">
-          <BookingWhatsAppForm />
-        </div>
+  <section class="grid grid-cols-1 border-b border-ink bg-surface lg:grid-cols-12">
+    <div class="border-b border-ink lg:col-span-7 lg:border-r lg:border-b-0">
+      <BookingWhatsAppForm />
+    </div>
 
-        <aside class="space-y-6 lg:col-span-5">
-          <dl class="divide-y divide-border-hairline border-y border-border-hairline text-sm">
-            <div class="py-4">
-              <dt class="text-xs text-ink-soft">Telepon / WhatsApp</dt>
-              <dd class="mt-1">
-                <a
-                  href={buildWhatsAppUrl('Halo Pak Sudarwanto, saya mau tanya jadwal stem piano.')}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="text-base font-bold text-ink tabular-nums hover:underline"
-                >
-                  {SITE.phoneDisplay}
-                </a>
-              </dd>
-            </div>
-            <div class="py-4">
-              <dt class="text-xs text-ink-soft">Alamat rumah</dt>
-              <dd class="mt-1 leading-relaxed text-ink">{SITE.address}</dd>
-            </div>
-            <div class="py-4">
-              <dt class="text-xs text-ink-soft">Plus Code</dt>
-              <dd class="mt-1 text-ink tabular-nums">{SITE.plusCode}</dd>
-            </div>
-            <div class="py-4">
-              <dt class="text-xs text-ink-soft">Jam layanan</dt>
-              <dd class="mt-1 text-ink">{SITE.hours}</dd>
-            </div>
-          </dl>
-
-          <a
-            href={buildWhatsAppUrl('Halo Pak Sudarwanto, saya mau tanya jadwal stem piano.')}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-whatsapp w-full px-5 py-3 text-sm tabular-nums"
-          >
-            <WhatsAppIcon class="h-4 w-4" />
-            <span>Chat WhatsApp {SITE.phoneDisplay}</span>
-          </a>
-
-          <div class="overflow-hidden rounded-lg border border-border-hairline bg-surface-subtle">
-            <iframe
-              src={SITE.mapsEmbedUrl}
-              title="Peta lokasi Sudarwanto Stemer Piano"
-              class="h-[240px] w-full border-0"
-              loading="lazy"
-              referrerpolicy="strict-origin-when-cross-origin"
-              allowfullscreen
-            ></iframe>
-            <div class="flex items-center justify-between border-t border-border-hairline bg-surface px-4 py-3 text-xs">
-              <span class="text-ink-soft">Cibodas Baru, Kota Tangerang</span>
+    <aside class="flex flex-col lg:col-span-5">
+      <div class="border-b border-ink p-6 sm:p-10">
+        <dl class="divide-y divide-border-light border-y border-ink text-sm">
+          <div class="py-4">
+            <dt class="text-xs text-ink-soft">Telepon / WhatsApp</dt>
+            <dd class="mt-1">
               <a
-                href={SITE.mapsUrl}
+                href={buildWhatsAppUrl('Halo Pak Sudarwanto, saya mau tanya jadwal stem piano.')}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="font-semibold text-ink underline decoration-border-hairline underline-offset-4 hover:decoration-ink"
+                class="text-base font-bold text-ink tabular-nums underline underline-offset-4"
               >
-                Google Maps
+                {SITE.phoneDisplay}
               </a>
-            </div>
+            </dd>
           </div>
-        </aside>
+          <div class="py-4">
+            <dt class="text-xs text-ink-soft">Alamat rumah</dt>
+            <dd class="mt-1 leading-relaxed text-ink">{SITE.address}</dd>
+          </div>
+          <div class="py-4">
+            <dt class="text-xs text-ink-soft">Plus Code</dt>
+            <dd class="mt-1 text-ink tabular-nums">{SITE.plusCode}</dd>
+          </div>
+          <div class="py-4">
+            <dt class="text-xs text-ink-soft">Jam layanan</dt>
+            <dd class="mt-1 text-ink">{SITE.hours}</dd>
+          </div>
+        </dl>
+
+        <a
+          href={buildWhatsAppUrl('Halo Pak Sudarwanto, saya mau tanya jadwal stem piano.')}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-whatsapp mt-6 w-full px-5 py-3 text-sm tabular-nums"
+        >
+          <WhatsAppIcon class="h-4 w-4" />
+          <span>Chat WhatsApp {SITE.phoneDisplay}</span>
+        </a>
       </div>
-    </div>
+
+      <div class="flex flex-1 flex-col bg-surface-subtle">
+        <iframe
+          src={SITE.mapsEmbedUrl}
+          title="Peta lokasi Sudarwanto Stemer Piano"
+          class="h-[260px] w-full flex-1 border-0 grayscale"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+        ></iframe>
+        <div class="flex items-center justify-between border-t border-ink bg-surface px-6 py-3.5 text-xs">
+          <span class="text-ink-soft">Cibodas Baru, Kota Tangerang</span>
+          <a
+            href={SITE.mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-bold text-ink underline underline-offset-4"
+          >
+            Google Maps
+          </a>
+        </div>
+      </div>
+    </aside>
   </section>
 
-  <section id="faq" class="border-t border-border-hairline bg-surface-subtle py-14 sm:py-20">
-    <div class="container-page">
-      <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
-        <div class="lg:col-span-4">
-          <h2 class="text-2xl font-bold tracking-[-0.025em] text-ink sm:text-3xl">
-            Pertanyaan umum
-          </h2>
-          <p class="mt-2 text-sm leading-relaxed text-ink-muted">
-            Hal yang sering ditanyakan sebelum menjadwalkan stem piano.
-          </p>
-        </div>
+  <section id="faq" class="grid grid-cols-1 border-b border-ink bg-surface lg:grid-cols-12">
+    <div class="border-b border-ink p-8 sm:p-10 lg:col-span-4 lg:border-r lg:border-b-0">
+      <h2 class="text-2xl font-bold tracking-[-0.025em] text-ink sm:text-3xl">
+        Pertanyaan umum
+      </h2>
+      <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+        Hal yang sering ditanyakan sebelum menjadwalkan stem piano.
+      </p>
+    </div>
 
-        <div class="lg:col-span-8">
-          <FaqAccordion />
-        </div>
-      </div>
+    <div class="lg:col-span-8">
+      <FaqAccordion />
     </div>
   </section>
 </BaseLayout>

@@ -15,108 +15,99 @@ import { SITE, SERVICE_AREAS, buildWhatsAppUrl } from '../data/site';
     subtitle="Berangkat dari Cibodas Baru, Kota Tangerang. Melayani panggilan ke seluruh Jadetabek."
   />
 
-  <section class="bg-surface py-14 sm:py-16">
-    <div class="container-page">
-      <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
-        <div class="lg:col-span-5">
-          <dl class="divide-y divide-border-hairline border-y border-border-hairline text-sm">
-            <div class="py-4">
-              <dt class="text-xs text-ink-soft">Alamat rumah</dt>
-              <dd class="mt-1 font-medium leading-relaxed text-ink">{SITE.address}</dd>
-            </div>
-            <div class="py-4">
-              <dt class="text-xs text-ink-soft">Plus Code</dt>
-              <dd class="mt-1 font-medium text-ink tabular-nums">{SITE.plusCode}</dd>
-            </div>
-            <div class="py-4">
-              <dt class="text-xs text-ink-soft">Jam layanan</dt>
-              <dd class="mt-1 text-ink">{SITE.hours}</dd>
-            </div>
-            <div class="py-4">
-              <dt class="text-xs text-ink-soft">Telepon / WhatsApp</dt>
-              <dd class="mt-1">
-                <a
-                  href={buildWhatsAppUrl('Halo Pak Sudarwanto, saya mau cek ongkos transport ke alamat saya.')}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="font-semibold text-whatsapp tabular-nums hover:underline"
-                >
-                  {SITE.phoneDisplay}
-                </a>
-              </dd>
-            </div>
-          </dl>
-
-          <div class="mt-6 flex flex-wrap gap-3">
+  <section class="grid grid-cols-1 border-b border-ink bg-surface lg:grid-cols-12">
+    <div class="border-b border-ink p-8 sm:p-10 lg:col-span-5 lg:border-r lg:border-b-0">
+      <dl class="divide-y divide-border-light border-y border-ink text-sm">
+        <div class="py-4">
+          <dt class="text-xs text-ink-soft">Alamat rumah</dt>
+          <dd class="mt-1 font-semibold leading-relaxed text-ink">{SITE.address}</dd>
+        </div>
+        <div class="py-4">
+          <dt class="text-xs text-ink-soft">Plus Code</dt>
+          <dd class="mt-1 font-semibold text-ink tabular-nums">{SITE.plusCode}</dd>
+        </div>
+        <div class="py-4">
+          <dt class="text-xs text-ink-soft">Jam layanan</dt>
+          <dd class="mt-1 text-ink">{SITE.hours}</dd>
+        </div>
+        <div class="py-4">
+          <dt class="text-xs text-ink-soft">Telepon / WhatsApp</dt>
+          <dd class="mt-1">
             <a
               href={buildWhatsAppUrl('Halo Pak Sudarwanto, saya mau cek ongkos transport ke alamat saya.')}
               target="_blank"
               rel="noopener noreferrer"
-              class="btn-whatsapp px-5 py-3 text-sm"
+              class="font-bold text-ink tabular-nums underline underline-offset-4"
             >
-              <WhatsAppIcon class="h-4 w-4 shrink-0" />
-              <span>Tanya ongkos transport</span>
+              {SITE.phoneDisplay}
             </a>
-            <a
-              href={SITE.mapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-secondary px-5 py-3 text-sm"
-            >
-              Buka Google Maps
-            </a>
-          </div>
+          </dd>
         </div>
+      </dl>
 
-        <div class="overflow-hidden rounded-lg border border-border-hairline bg-surface-subtle lg:col-span-7">
-          <iframe
-            src={SITE.mapsEmbedUrl}
-            title="Peta lokasi Sudarwanto Stemer Piano di Cibodas Baru, Kota Tangerang"
-            class="h-[340px] w-full border-0 lg:h-[380px]"
-            loading="lazy"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen
-          ></iframe>
-        </div>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a
+          href={buildWhatsAppUrl('Halo Pak Sudarwanto, saya mau cek ongkos transport ke alamat saya.')}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-whatsapp px-5 py-3 text-sm"
+        >
+          <WhatsAppIcon class="h-4 w-4 shrink-0" />
+          <span>Tanya ongkos transport</span>
+        </a>
+        <a
+          href={SITE.mapsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-secondary px-5 py-3 text-sm"
+        >
+          Buka Google Maps
+        </a>
       </div>
+    </div>
+
+    <div class="bg-surface-subtle lg:col-span-7">
+      <iframe
+        src={SITE.mapsEmbedUrl}
+        title="Peta lokasi Sudarwanto Stemer Piano di Cibodas Baru, Kota Tangerang"
+        class="h-[360px] w-full border-0 grayscale lg:h-full lg:min-h-[420px]"
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen
+      ></iframe>
     </div>
   </section>
 
-  <!-- Jadetabek Coverage Ledger -->
-  <section class="border-t border-border-hairline bg-surface-subtle py-14 sm:py-20">
-    <div class="container-page">
-      <div class="max-w-xl">
-        <h2 class="text-2xl font-bold tracking-[-0.025em] text-ink sm:text-3xl">
-          Wilayah panggilan
-        </h2>
-        <p class="mt-2 text-sm leading-relaxed text-ink-muted sm:text-[15px]">
-          Ongkos transport disesuaikan jarak dari Cibodas Baru, Kota Tangerang, dan dikabarkan dulu lewat WhatsApp sebelum jadwal disepakati.
-        </p>
-      </div>
+  <!-- Boxed Jadetabek Grid -->
+  <section class="border-b border-ink bg-surface">
+    <div class="border-b border-ink px-6 py-8 sm:px-10 lg:px-14">
+      <h2 class="text-2xl font-bold tracking-[-0.025em] text-ink sm:text-3xl">
+        Wilayah panggilan
+      </h2>
+      <p class="mt-2 max-w-2xl text-sm text-ink-muted">
+        Ongkos transport disesuaikan jarak dari Cibodas Baru, Kota Tangerang, dan dikabarkan dulu lewat WhatsApp sebelum jadwal disepakati.
+      </p>
+    </div>
 
-      <div class="mt-8 grid grid-cols-1 divide-y divide-border-hairline border-y border-border-hairline md:grid-cols-2 md:gap-x-12 md:divide-y-0">
-        {SERVICE_AREAS.map((area) => (
-          <div class="border-border-hairline py-6 md:border-b">
-            <div class="flex items-baseline justify-between gap-4">
-              <h3 class="text-lg font-bold text-ink">{area.name}</h3>
-              <span class="text-xs text-ink-soft">{area.zone}</span>
-            </div>
-            <p class="mt-2 text-sm leading-relaxed text-ink-muted">{area.details}</p>
-            <p class="mt-3 text-xs leading-relaxed text-ink-soft">
-              {area.examples.join(', ')}
-            </p>
+    <div class="grid grid-cols-1 md:grid-cols-2">
+      {SERVICE_AREAS.map((area, idx) => (
+        <div
+          class:list={[
+            'border-b border-ink p-6 sm:p-10',
+            idx % 2 === 0 ? 'md:border-r' : '',
+            idx >= 2 ? 'md:border-b-0' : '',
+          ]}
+        >
+          <div class="flex items-baseline justify-between gap-4 border-b border-border-light pb-3">
+            <h3 class="text-lg font-bold text-ink">{area.name}</h3>
+            <span class="border border-ink px-2 py-0.5 text-[11px] font-semibold text-ink">{area.zone}</span>
           </div>
-        ))}
-      </div>
-
-      <div class="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <p class="text-sm text-ink-muted">
-          Kecamatan Anda tidak tertulis di atas? Kirim lokasi lewat WhatsApp untuk cek jangkauan dan ongkosnya.
-        </p>
-        <a href="/kontak" class="btn-secondary shrink-0 px-5 py-2.5 text-sm">
-          Isi form jadwal
-        </a>
-      </div>
+          <p class="mt-3 text-sm leading-relaxed text-ink-muted">{area.details}</p>
+          <p class="mt-4 text-xs leading-relaxed text-ink-soft">
+            {area.examples.join(' / ')}
+          </p>
+        </div>
+      ))}
     </div>
   </section>
 </BaseLayout>

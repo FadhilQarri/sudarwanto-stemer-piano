@@ -11,19 +11,19 @@ const previewGallery = GALLERY_ITEMS.slice(0, 3);
 
 const bookingSteps = [
   {
-    number: '1',
+    number: '01',
     title: 'Kirim pesan WhatsApp',
     description:
       'Sebutkan jenis piano (upright atau grand), alamat/kecamatan, dan hari yang diinginkan.',
   },
   {
-    number: '2',
+    number: '02',
     title: 'Cek jadwal dan ongkos',
     description:
       'Kami infokan jam yang tersedia beserta ongkos transport dari Cibodas Baru sebelum berangkat.',
   },
   {
-    number: '3',
+    number: '03',
     title: 'Stem di lokasi',
     description:
       'Piano disetem langsung dengan pendengaran di rumah atau studio Anda sampai nadanya rata dan bersih.',
@@ -37,50 +37,73 @@ const bookingSteps = [
   currentPath="/"
   headerVariant="stage"
 >
-  <!-- Full-Bleed Concert Fallboard Stage -->
-  <section class="flex min-h-[calc(100svh-4rem)] flex-col justify-between bg-stage text-white">
-    <div class="container-page flex flex-1 flex-col justify-center py-8 sm:py-10">
+  <!-- Hero Banner: Angled B&W Piano Keys Background with Readable Overlay -->
+  <section class="relative overflow-hidden border-b border-ink bg-stage text-white">
+    <img
+      src="/images/hero-piano-keys-bw.jpg"
+      alt=""
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-55"
+    />
+    <div
+      class="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0A0A0A]/90 via-[#0A0A0A]/70 to-[#0A0A0A]/45"
+      aria-hidden="true"
+    ></div>
+
+    <div class="relative z-10 px-6 py-20 sm:px-10 sm:py-28 lg:px-14 lg:py-36">
       <div class="hero-reveal max-w-3xl">
-        <h1 class="text-4xl font-bold leading-[1.06] tracking-[-0.035em] text-white sm:text-5xl lg:text-[3.75rem]">
+        <h1 class="text-4xl font-bold leading-[1.05] tracking-[-0.035em] text-white sm:text-5xl lg:text-[4rem]">
           Stem piano akustik dengan pendengaran.
         </h1>
-        <p class="mt-4 max-w-xl text-base leading-relaxed text-white/70 sm:text-lg">
+        <p class="mt-5 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">
           Layanan panggilan untuk piano upright dan grand di area Jadetabek. Disetem langsung dengan telinga oleh Bapak Sudarwanto dari Cibodas Baru, Kota Tangerang.
         </p>
 
-        <div class="mt-7 flex flex-wrap items-center gap-3">
+        <div class="mt-8 flex flex-wrap items-center gap-3">
           <a
             href={buildWhatsAppUrl('Halo Pak Sudarwanto, saya mau jadwalkan stem piano. Bisa info jadwal kosong dan ongkos transport?')}
             target="_blank"
             rel="noopener noreferrer"
-            class="btn-whatsapp px-5 py-3 text-sm"
+            class="btn-inverse px-6 py-3.5 text-sm"
           >
             <WhatsAppIcon class="h-4 w-4 shrink-0" />
             <span>Jadwalkan via WhatsApp</span>
           </a>
-          <a href="#tarif" class="btn-stage-ghost px-5 py-3 text-sm">
+          <a href="#tarif" class="btn-stage-ghost px-6 py-3.5 text-sm">
             Lihat tarif
           </a>
         </div>
       </div>
     </div>
-
-    <!-- Edge-to-Edge Live Oscilloscope + Interactive 2-Octave Piano -->
-    <InteractivePiano />
   </section>
 
-  <!-- Key-Polarity Pricing Split (Ivory vs Ebony) -->
-  <section id="tarif" class="grid grid-cols-1 md:grid-cols-2">
-    <!-- Upright Piano: Ivory Key -->
-    <article class="flex flex-col justify-between border-b border-border-hairline bg-ivory px-6 py-14 sm:px-12 sm:py-20 md:border-r lg:px-16">
+  <!-- Boxed 4-Cell Fact Grid -->
+  <dl class="grid grid-cols-2 border-b border-ink bg-surface md:grid-cols-4">
+    <div class="border-r border-b border-ink p-5 sm:p-6 md:border-b-0">
+      <dt class="text-xs text-ink-soft">Upright piano</dt>
+      <dd class="mt-1.5 text-lg font-bold text-ink tabular-nums sm:text-xl">Rp 350.000</dd>
+    </div>
+    <div class="border-b border-ink p-5 sm:p-6 md:border-r md:border-b-0">
+      <dt class="text-xs text-ink-soft">Grand piano</dt>
+      <dd class="mt-1.5 text-lg font-bold text-ink tabular-nums sm:text-xl">Rp 500.000</dd>
+    </div>
+    <div class="border-r border-ink p-5 sm:p-6">
+      <dt class="text-xs text-ink-soft">Basis rumah</dt>
+      <dd class="mt-1.5 text-sm font-bold text-ink sm:text-base">Cibodas Baru, Tangerang</dd>
+    </div>
+    <div class="p-5 sm:p-6">
+      <dt class="text-xs text-ink-soft">Area panggilan</dt>
+      <dd class="mt-1.5 text-sm font-bold text-ink sm:text-base">Jadetabek</dd>
+    </div>
+  </dl>
+
+  <!-- Boxed Pricing Split (White vs Black) -->
+  <section id="tarif" class="grid grid-cols-1 border-b border-ink md:grid-cols-2">
+    <article class="flex flex-col justify-between border-b border-ink bg-surface p-8 sm:p-12 md:border-r md:border-b-0 lg:p-16">
       <div>
-        <div class="flex items-baseline justify-between gap-4">
-          <h2 class="text-xl font-bold tracking-tight text-ink sm:text-2xl">
-            {upright.name}
-          </h2>
-          <span class="text-xs font-medium text-ink-soft tabular-nums">
-            {upright.duration}
-          </span>
+        <div class="flex items-baseline justify-between gap-4 border-b border-ink pb-4">
+          <h2 class="text-xl font-bold tracking-tight text-ink sm:text-2xl">{upright.name}</h2>
+          <span class="text-xs font-medium text-ink-soft tabular-nums">{upright.duration}</span>
         </div>
 
         <p class="mt-8 text-6xl font-bold leading-none tracking-[-0.04em] text-ink tabular-nums sm:text-7xl lg:text-[5.25rem]">
@@ -89,7 +112,6 @@ const bookingSteps = [
         <p class="mt-3 text-sm font-medium text-ink-muted tabular-nums">
           {upright.priceFormatted} per unit, di luar ongkos transport
         </p>
-
         <p class="mt-6 max-w-md text-sm leading-relaxed text-ink-muted sm:text-[15px]">
           {upright.description}
         </p>
@@ -100,7 +122,7 @@ const bookingSteps = [
           href={buildWhatsAppUrl(`Halo Pak Sudarwanto, saya mau pesan stem ${upright.name} (${upright.priceFormatted}, di luar ongkos transport).`)}
           target="_blank"
           rel="noopener noreferrer"
-          class="btn-whatsapp px-6 py-3 text-sm"
+          class="btn-whatsapp px-6 py-3.5 text-sm"
         >
           <WhatsAppIcon class="h-4 w-4 shrink-0" />
           <span>Pesan stem upright</span>
@@ -108,26 +130,20 @@ const bookingSteps = [
       </div>
     </article>
 
-    <!-- Grand Piano: Ebony Key -->
-    <article class="flex flex-col justify-between border-b border-border-hairline bg-ink px-6 py-14 text-white sm:px-12 sm:py-20 lg:px-16">
+    <article class="flex flex-col justify-between bg-ink p-8 text-white sm:p-12 lg:p-16">
       <div>
-        <div class="flex items-baseline justify-between gap-4">
-          <h2 class="text-xl font-bold tracking-tight text-white sm:text-2xl">
-            {grand.name}
-          </h2>
-          <span class="text-xs font-medium text-white/55 tabular-nums">
-            {grand.duration}
-          </span>
+        <div class="flex items-baseline justify-between gap-4 border-b border-white/25 pb-4">
+          <h2 class="text-xl font-bold tracking-tight text-white sm:text-2xl">{grand.name}</h2>
+          <span class="text-xs font-medium text-white/60 tabular-nums">{grand.duration}</span>
         </div>
 
         <p class="mt-8 text-6xl font-bold leading-none tracking-[-0.04em] text-white tabular-nums sm:text-7xl lg:text-[5.25rem]">
           500K
         </p>
-        <p class="mt-3 text-sm font-medium text-white/70 tabular-nums">
+        <p class="mt-3 text-sm font-medium text-white/75 tabular-nums">
           {grand.priceFormatted} per unit, di luar ongkos transport
         </p>
-
-        <p class="mt-6 max-w-md text-sm leading-relaxed text-white/70 sm:text-[15px]">
+        <p class="mt-6 max-w-md text-sm leading-relaxed text-white/75 sm:text-[15px]">
           {grand.description}
         </p>
       </div>
@@ -137,7 +153,7 @@ const bookingSteps = [
           href={buildWhatsAppUrl(`Halo Pak Sudarwanto, saya mau pesan stem ${grand.name} (${grand.priceFormatted}, di luar ongkos transport).`)}
           target="_blank"
           rel="noopener noreferrer"
-          class="btn-whatsapp px-6 py-3 text-sm"
+          class="btn-inverse px-6 py-3.5 text-sm"
         >
           <WhatsAppIcon class="h-4 w-4 shrink-0" />
           <span>Pesan stem grand</span>
@@ -147,108 +163,106 @@ const bookingSteps = [
   </section>
 
   <!-- Quiet transport note bar -->
-  <div class="border-b border-border-hairline bg-surface">
-    <div class="container-page flex flex-col justify-between gap-2 py-4 text-xs text-ink-muted sm:flex-row sm:items-center sm:text-sm">
-      <p>
-        Ongkos transport dihitung sesuai jarak dari <strong class="font-semibold text-ink">Cibodas Baru, Kota Tangerang</strong> dan dikabarkan dulu lewat WhatsApp.
-      </p>
-      <a
-        href="/layanan"
-        class="shrink-0 font-semibold text-ink underline decoration-border-hairline underline-offset-4 transition-colors hover:decoration-ink"
-      >
-        Tahapan &amp; persiapan
-      </a>
-    </div>
+  <div class="flex flex-col justify-between gap-2 border-b border-ink bg-surface-subtle px-6 py-4 text-xs text-ink-muted sm:flex-row sm:items-center sm:px-10 sm:text-sm">
+    <p>
+      Ongkos transport disesuaikan jarak dari <strong class="font-semibold text-ink">Cibodas Baru, Kota Tangerang</strong> dan dikabarkan dulu lewat WhatsApp.
+    </p>
+    <a href="/layanan" class="shrink-0 font-semibold text-ink underline underline-offset-4">
+      Tahapan &amp; persiapan
+    </a>
   </div>
+
+  <!-- Interactive Piano Keys (Monochrome Boxed) -->
+  <section class="border-b border-ink">
+    <InteractivePiano />
+  </section>
 
   <!-- Interactive Beat Comparison Demo -->
   <EarTuningDemo />
 
-  <!-- Booking Sequence -->
-  <section class="bg-surface py-16 sm:py-20">
-    <div class="container-page">
+  <!-- Boxed 3-Step Booking Grid -->
+  <section class="border-b border-ink bg-surface">
+    <div class="border-b border-ink px-6 py-8 sm:px-10 lg:px-14">
       <h2 class="text-2xl font-bold tracking-[-0.025em] text-ink sm:text-3xl">
         Cara pesan jadwal
       </h2>
-
-      <ol class="mt-8 grid grid-cols-1 divide-y divide-border-hairline border-y border-border-hairline md:grid-cols-3 md:divide-x md:divide-y-0">
-        {bookingSteps.map((step) => (
-          <li class="py-6 md:px-7 md:py-8 md:first:pl-0 md:last:pr-0">
-            <span class="text-xs font-semibold text-ink-soft tabular-nums">Langkah {step.number}</span>
-            <h3 class="mt-2 text-lg font-bold tracking-tight text-ink">{step.title}</h3>
-            <p class="mt-2 text-sm leading-relaxed text-ink-muted">{step.description}</p>
-          </li>
-        ))}
-      </ol>
     </div>
+
+    <ol class="grid grid-cols-1 md:grid-cols-3">
+      {bookingSteps.map((step, idx) => (
+        <li
+          class:list={[
+            'p-6 sm:p-10',
+            idx < 2 ? 'border-b border-ink md:border-r md:border-b-0' : '',
+          ]}
+        >
+          <span class="inline-block border border-ink px-2 py-0.5 text-xs font-bold text-ink tabular-nums">
+            {step.number}
+          </span>
+          <h3 class="mt-5 text-lg font-bold tracking-tight text-ink">{step.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink-muted">{step.description}</p>
+        </li>
+      ))}
+    </ol>
   </section>
 
-  <!-- Asymmetric Gallery Strip -->
-  <section class="border-t border-border-hairline bg-surface-subtle py-16 sm:py-20">
-    <div class="container-page">
-      <div class="mb-8 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-        <h2 class="text-2xl font-bold tracking-[-0.025em] text-ink sm:text-3xl">
-          Galeri
-        </h2>
+  <!-- Boxed Monochrome Gallery Strip -->
+  <section class="border-b border-ink bg-surface">
+    <div class="flex flex-col justify-between gap-3 border-b border-ink px-6 py-8 sm:flex-row sm:items-end sm:px-10 lg:px-14">
+      <h2 class="text-2xl font-bold tracking-[-0.025em] text-ink sm:text-3xl">
+        Galeri
+      </h2>
+      <a href="/galeri" class="text-sm font-semibold text-ink underline underline-offset-4">
+        Lihat semua foto
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3">
+      {previewGallery.map((item, idx) => (
         <a
           href="/galeri"
-          class="text-sm font-semibold text-ink underline decoration-border-hairline underline-offset-4 transition-colors hover:decoration-ink"
+          class:list={[
+            'group flex flex-col',
+            idx < 2 ? 'border-b border-ink md:border-r md:border-b-0' : '',
+          ]}
         >
-          Lihat semua foto
-        </a>
-      </div>
-
-      <div class="grid grid-cols-1 gap-5 sm:grid-cols-12">
-        <a href="/galeri" class="group sm:col-span-6">
-          <div class="aspect-[4/3] overflow-hidden rounded-lg bg-surface">
+          <div class="aspect-[4/3] overflow-hidden border-b border-ink bg-surface-subtle">
             <img
-              src={previewGallery[0].src}
-              alt={previewGallery[0].alt}
-              class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+              src={item.src}
+              alt={item.alt}
+              class="h-full w-full object-cover grayscale transition-all duration-300 group-hover:scale-[1.03] group-hover:grayscale-0"
               loading="lazy"
             />
           </div>
-          <p class="mt-2.5 text-sm font-medium text-ink">{previewGallery[0].title}</p>
+          <div class="flex items-center justify-between gap-3 p-5">
+            <p class="text-sm font-bold text-ink">{item.title}</p>
+            <span class="text-xs text-ink-soft">{item.category}</span>
+          </div>
         </a>
-        {previewGallery.slice(1).map((item) => (
-          <a href="/galeri" class="group sm:col-span-3">
-            <div class="aspect-[4/3] overflow-hidden rounded-lg bg-surface sm:aspect-[3/4]">
-              <img
-                src={item.src}
-                alt={item.alt}
-                class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
-                loading="lazy"
-              />
-            </div>
-            <p class="mt-2.5 text-sm font-medium text-ink">{item.title}</p>
-          </a>
-        ))}
-      </div>
+      ))}
     </div>
   </section>
 
-  <!-- Closing CTA -->
-  <section class="bg-stage py-14 text-white sm:py-16">
-    <div class="container-page flex flex-col justify-between gap-8 md:flex-row md:items-center">
+  <!-- Solid Black Closing CTA Box -->
+  <section class="bg-ink px-6 py-14 text-white sm:px-10 sm:py-16 lg:px-14">
+    <div class="flex flex-col justify-between gap-8 md:flex-row md:items-center">
       <div class="max-w-xl">
         <h2 class="text-2xl font-bold tracking-[-0.02em] text-white sm:text-3xl">
           Butuh jadwal stem piano minggu ini?
         </h2>
-        <p class="mt-2 text-sm leading-relaxed text-white/70 sm:text-[15px]">
+        <p class="mt-2 text-sm leading-relaxed text-white/75 sm:text-[15px]">
           {SITE.address}. {SITE.hours}.
         </p>
       </div>
-      <div class="flex shrink-0 flex-wrap gap-3">
-        <a
-          href={buildWhatsAppUrl('Halo Pak Sudarwanto, saya mau tanya jadwal stem piano.')}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn-whatsapp px-6 py-3.5 text-sm tabular-nums"
-        >
-          <WhatsAppIcon class="h-4 w-4 shrink-0" />
-          <span>WhatsApp {SITE.phoneDisplay}</span>
-        </a>
-      </div>
+      <a
+        href={buildWhatsAppUrl('Halo Pak Sudarwanto, saya mau tanya jadwal stem piano.')}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-inverse shrink-0 px-6 py-3.5 text-sm tabular-nums"
+      >
+        <WhatsAppIcon class="h-4 w-4 shrink-0" />
+        <span>WhatsApp {SITE.phoneDisplay}</span>
+      </a>
     </div>
   </section>
 </BaseLayout>

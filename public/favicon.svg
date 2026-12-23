@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Sudarwanto Stemer Piano">
-  <rect width="64" height="64" rx="12" fill="#141413"/>
-  <rect x="14" y="18" width="36" height="28" rx="3" fill="#FCFCFB"/>
-  <line x1="26" y1="18" x2="26" y2="46" stroke="#141413" stroke-width="1.6"/>
-  <line x1="38" y1="18" x2="38" y2="46" stroke="#141413" stroke-width="1.6"/>
-  <rect x="22" y="18" width="8" height="17" rx="1" fill="#141413"/>
-  <rect x="34" y="18" width="8" height="17" rx="1" fill="#141413"/>
+  <rect width="64" height="64" fill="#0A0A0A"/>
+  <rect x="10" y="14" width="44" height="36" fill="#FFFFFF"/>
+  <line x1="24.6" y1="14" x2="24.6" y2="50" stroke="#0A0A0A" stroke-width="2"/>
+  <line x1="39.4" y1="14" x2="39.4" y2="50" stroke="#0A0A0A" stroke-width="2"/>
+  <rect x="19.5" y="14" width="10" height="22" fill="#0A0A0A"/>
+  <rect x="34.5" y="14" width="10" height="22" fill="#0A0A0A"/>
 </svg>

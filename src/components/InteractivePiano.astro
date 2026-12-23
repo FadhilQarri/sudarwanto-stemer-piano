@@ -38,33 +38,24 @@ const BLACK_KEYS: KeyDef[] = [
 ];
 ---
 
-<div id="interactive-piano" class="w-full bg-stage text-white">
-  <!-- Live Oscilloscope Canvas Band -->
-  <div class="container-page pt-2 pb-4 sm:pt-4 sm:pb-5">
-    <div class="relative overflow-hidden rounded-lg border border-white/10 bg-[#141413]">
-      <canvas
-        id="piano-oscilloscope"
-        class="block h-20 w-full sm:h-24"
-        aria-label="Visualisasi gelombang suara tuts piano secara langsung"
-      ></canvas>
-
-      <div class="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between px-4 py-2 text-[11px] text-white/60 sm:px-5">
-        <span id="piano-readout" class="tabular-nums text-white/85" aria-live="polite">
-          Tekan tuts untuk mendengar gelombang
-        </span>
-        <span id="piano-mode-indicator" class="hidden tabular-nums text-white/65 sm:inline">
-          Mode: Selaras (0c)
-        </span>
-      </div>
+<div id="interactive-piano" class="w-full bg-surface text-ink">
+  <!-- Boxed Top Control Bar -->
+  <div class="flex flex-wrap items-center justify-between gap-3 border-b border-ink px-6 py-4 sm:px-10 lg:px-14">
+    <div>
+      <h2 class="text-lg font-bold tracking-tight text-ink sm:text-xl">
+        Coba tuts piano interaktif
+      </h2>
+      <p id="piano-readout" class="mt-0.5 text-xs text-ink-soft tabular-nums" aria-live="polite">
+        Tekan tuts untuk mendengar bunyi dan melihat gelombang suara
+      </p>
     </div>
 
-    <!-- Compact Stage Controls -->
-    <div class="mt-3 flex flex-wrap items-center justify-between gap-2.5 text-xs">
-      <div class="inline-flex rounded-md border border-white/15 bg-white/5 p-0.5" role="group" aria-label="Pilih setelan nada tuts">
+    <div class="flex flex-wrap items-center gap-2 text-xs">
+      <div class="inline-flex border border-ink" role="group" aria-label="Pilih setelan nada tuts">
         <button
           type="button"
           id="piano-mode-tuned"
-          class="cursor-pointer rounded px-3 py-1.5 font-medium transition-colors bg-white text-ink"
+          class="cursor-pointer bg-ink px-3 py-1.5 font-semibold text-white transition-colors"
           aria-pressed="true"
         >
           Selaras (0c)
@@ -72,37 +63,37 @@ const BLACK_KEYS: KeyDef[] = [
         <button
           type="button"
           id="piano-mode-detuned"
-          class="cursor-pointer rounded px-3 py-1.5 font-medium transition-colors text-white/70 hover:text-white"
+          class="cursor-pointer border-l border-ink bg-surface px-3 py-1.5 font-semibold text-ink transition-colors hover:bg-surface-subtle"
           aria-pressed="false"
         >
-          Sedikit fals (+12c)
+          Fals (+12c)
         </button>
       </div>
 
-      <div class="flex items-center gap-2">
-        <span class="hidden text-white/45 lg:inline">
-          Keyboard: A–L &amp; W E T Y U O P
-        </span>
-        <button
-          type="button"
-          id="piano-a440-btn"
-          class="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-white/20 bg-white/5 px-3 py-1.5 font-medium text-white/90 transition-colors hover:border-white/40 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-          aria-label="Bunyikan nada acuan A4 440 Hz"
-        >
-          <span class="h-1.5 w-1.5 rounded-full bg-[#B9383E]" aria-hidden="true"></span>
-          <span class="tabular-nums">Acuan A440 Hz</span>
-        </button>
-      </div>
+      <button
+        type="button"
+        id="piano-a440-btn"
+        class="btn-secondary cursor-pointer px-3 py-1.5 text-xs tabular-nums"
+        aria-label="Bunyikan nada acuan A4 440 Hz"
+      >
+        Acuan A440 Hz
+      </button>
     </div>
   </div>
 
-  <!-- Authentic Burgundy Piano Felt Rail -->
-  <div class="h-2 w-full bg-felt shadow-[inset_0_-1px_3px_rgba(0,0,0,0.45)]" aria-hidden="true"></div>
+  <!-- Monochrome Oscilloscope Band -->
+  <div class="border-b border-ink bg-ink">
+    <canvas
+      id="piano-oscilloscope"
+      class="block h-16 w-full sm:h-20"
+      aria-label="Visualisasi gelombang suara tuts piano secara langsung"
+    ></canvas>
+  </div>
 
-  <!-- Full-Bleed Edge-to-Edge Keybed -->
-  <div class="piano-scroll overflow-x-auto bg-[#0b0b0a] pb-2">
+  <!-- Full-Width Sharp B&W Piano Keys -->
+  <div class="piano-scroll overflow-x-auto bg-ink">
     <div
-      class="piano-keybed relative flex h-44 min-w-[630px] select-none touch-none sm:h-52 md:h-60 md:min-w-0 lg:h-64"
+      class="piano-keybed relative flex h-44 min-w-[630px] select-none touch-none sm:h-52 md:h-60 md:min-w-0"
       role="group"
       aria-label="Tuts piano interaktif dua oktaf dari C4 sampai B5"
     >
@@ -117,17 +108,13 @@ const BLACK_KEYS: KeyDef[] = [
           aria-label={`Tuts ${key.label} (${key.freq} Hz)`}
         >
           {key.note === 'A4' && (
-            <span
-              class="mb-1.5 h-1.5 w-1.5 rounded-full bg-felt/85"
-              title="Nada acuan A440 Hz"
-              aria-hidden="true"
-            ></span>
+            <span class="mb-1.5 h-1.5 w-1.5 bg-ink" title="Nada acuan A440 Hz" aria-hidden="true"></span>
           )}
-          <span class="text-[10px] font-medium text-ink-soft/80 tabular-nums sm:text-[11px]">
+          <span class="text-[10px] font-semibold text-ink tabular-nums sm:text-[11px]">
             {key.note}
           </span>
           {key.kb && (
-            <span class="mt-0.5 hidden text-[9px] text-ink-soft/45 lg:block">
+            <span class="mt-0.5 hidden text-[9px] text-ink-soft lg:block">
               {key.kb}
             </span>
           )}
@@ -146,7 +133,7 @@ const BLACK_KEYS: KeyDef[] = [
           aria-label={`Tuts ${key.label} (${key.freq} Hz)`}
         >
           {key.kb && (
-            <span class="hidden text-[9px] text-white/40 lg:block">
+            <span class="hidden text-[9px] text-white/55 lg:block">
               {key.kb}
             </span>
           )}
@@ -158,12 +145,10 @@ const BLACK_KEYS: KeyDef[] = [
 
 <style>
   .piano-key-white {
-    background: linear-gradient(180deg, #e8e6e0 0%, #fcfcfb 11%, #fcfcfb 92%, #e2dfd7 100%);
-    border-right: 1px solid #cbc8bf;
-    border-bottom: 5px solid #c2bfb5;
-    border-radius: 0 0 4px 4px;
-    box-shadow: inset 0 3px 5px rgba(20, 20, 19, 0.08);
-    transition: transform 60ms ease, background 60ms ease, border-bottom-width 60ms ease;
+    background: #ffffff;
+    border-right: 1px solid #0a0a0a;
+    border-radius: 0;
+    transition: background-color 60ms ease, transform 60ms ease;
   }
 
   .piano-key-white:last-of-type {
@@ -171,39 +156,33 @@ const BLACK_KEYS: KeyDef[] = [
   }
 
   .piano-key-white:hover {
-    background: linear-gradient(180deg, #e0ddd5 0%, #f5f4f0 13%, #f5f4f0 92%, #dad6cd 100%);
+    background: #f0f0f0;
   }
 
   .piano-key-white.is-active {
-    background: linear-gradient(180deg, #dad7ce 0%, #e9e7e1 22%, #e0ddd6 100%);
-    border-bottom-width: 1px;
-    transform: translateY(3px);
-    box-shadow: inset 0 4px 7px rgba(20, 20, 19, 0.16);
+    background: #d4d4d4;
+    transform: translateY(2px);
   }
 
   .piano-key-black {
-    background: linear-gradient(180deg, #32312e 0%, #171614 60%, #0b0b0a 100%);
-    border: 1px solid #090908;
-    border-bottom: 6px solid #2b2a27;
-    border-radius: 0 0 4px 4px;
-    box-shadow: 0 5px 8px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.16);
-    transition: transform 60ms ease, background 60ms ease, border-bottom-width 60ms ease;
+    background: #0a0a0a;
+    border: 1px solid #0a0a0a;
+    border-radius: 0;
+    transition: background-color 60ms ease, transform 60ms ease;
   }
 
   .piano-key-black:hover {
-    background: linear-gradient(180deg, #403e3a 0%, #1f1e1b 60%, #11100f 100%);
+    background: #262626;
   }
 
   .piano-key-black.is-active {
-    background: linear-gradient(180deg, #1b1a18 0%, #0f0e0d 100%);
-    border-bottom-width: 2px;
-    transform: translateX(-50%) translateY(3px) !important;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.45), inset 0 1px 2px rgba(0, 0, 0, 0.55);
+    background: #404040;
+    transform: translateX(-50%) translateY(2px) !important;
   }
 
   .piano-scroll {
     scrollbar-width: thin;
-    scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+    scrollbar-color: #ffffff #0a0a0a;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -217,7 +196,6 @@ const BLACK_KEYS: KeyDef[] = [
 <script>
   const shell = document.getElementById('interactive-piano');
   const readout = document.getElementById('piano-readout');
-  const modeIndicator = document.getElementById('piano-mode-indicator');
   const btnTuned = document.getElementById('piano-mode-tuned');
   const btnDetuned = document.getElementById('piano-mode-detuned');
   const a440Btn = document.getElementById('piano-a440-btn');
@@ -230,7 +208,7 @@ const BLACK_KEYS: KeyDef[] = [
     let analyser: AnalyserNode | null = null;
     let isPointerDown = false;
     let activePointerNote: string | null = null;
-    let detuneCents = 0; // 0 = Selaras, 12 = Sedikit fals
+    let detuneCents = 0;
     let animFrame = 0;
 
     const keyMap = new Map<string, HTMLButtonElement>();
@@ -254,7 +232,7 @@ const BLACK_KEYS: KeyDef[] = [
       if (!ctx2d) return;
       const { width, height } = canvas;
       ctx2d.clearRect(0, 0, width, height);
-      ctx2d.strokeStyle = 'rgba(255,255,255,0.22)';
+      ctx2d.strokeStyle = 'rgba(255,255,255,0.45)';
       ctx2d.lineWidth = Math.max(1.5, (window.devicePixelRatio || 1) * 1.1);
       ctx2d.beginPath();
       ctx2d.moveTo(0, height / 2);
@@ -269,14 +247,6 @@ const BLACK_KEYS: KeyDef[] = [
       const { width, height } = canvas;
       ctx2d.clearRect(0, 0, width, height);
 
-      // Subtle horizontal center reference line
-      ctx2d.strokeStyle = 'rgba(255,255,255,0.08)';
-      ctx2d.lineWidth = 1;
-      ctx2d.beginPath();
-      ctx2d.moveTo(0, height / 2);
-      ctx2d.lineTo(width, height / 2);
-      ctx2d.stroke();
-
       if (!analyser) {
         drawStaticLine();
         return;
@@ -287,7 +257,8 @@ const BLACK_KEYS: KeyDef[] = [
       analyser.getByteTimeDomainData(data);
 
       ctx2d.lineWidth = Math.max(2, (window.devicePixelRatio || 1) * 1.25);
-      ctx2d.strokeStyle = detuneCents > 0 ? '#D9646A' : '#F3F2EF';
+      ctx2d.strokeStyle = detuneCents > 0 ? '#a3a3a3' : '#ffffff';
+      ctx2d.setLineDash(detuneCents > 0 ? [8, 4] : []);
       ctx2d.beginPath();
 
       const sliceWidth = width / (bufferLength - 1);
@@ -300,6 +271,7 @@ const BLACK_KEYS: KeyDef[] = [
         x += sliceWidth;
       }
       ctx2d.stroke();
+      ctx2d.setLineDash([]);
 
       if (!prefersReduced) {
         animFrame = window.requestAnimationFrame(drawWave);
@@ -329,9 +301,7 @@ const BLACK_KEYS: KeyDef[] = [
             animFrame = window.requestAnimationFrame(drawWave);
           }
         }
-        if (audioCtx.state === 'suspended') {
-          audioCtx.resume().catch(() => {});
-        }
+        if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
         return audioCtx;
       } catch {
         return null;
@@ -382,13 +352,10 @@ const BLACK_KEYS: KeyDef[] = [
       if (activeDetune === 0) {
         playUnisonVoice(freq, 0, 1, duration);
       } else {
-        // Two unison strings slightly out of tune -> audible acoustic beating!
         playUnisonVoice(freq, 0, 0.56, duration);
         playUnisonVoice(freq, activeDetune, 0.56, duration);
       }
-      if (prefersReduced) {
-        window.setTimeout(drawWave, 40);
-      }
+      if (prefersReduced) window.setTimeout(drawWave, 40);
     }
 
     function flashKey(btn: HTMLButtonElement, ms = 220) {
@@ -402,7 +369,7 @@ const BLACK_KEYS: KeyDef[] = [
       playNote(freq);
       flashKey(btn, 220);
       if (readout) {
-        const suffix = detuneCents > 0 ? ' (unison +12c fals)' : '';
+        const suffix = detuneCents > 0 ? ' (fals +12c)' : '';
         readout.textContent = `${label} · ${Math.round(freq * 10) / 10} Hz${suffix}`;
       }
     }
@@ -413,14 +380,11 @@ const BLACK_KEYS: KeyDef[] = [
         btnTuned.setAttribute('aria-pressed', String(!detuned));
         btnDetuned.setAttribute('aria-pressed', String(detuned));
         btnTuned.className = !detuned
-          ? 'cursor-pointer rounded px-3 py-1.5 font-medium transition-colors bg-white text-ink'
-          : 'cursor-pointer rounded px-3 py-1.5 font-medium transition-colors text-white/70 hover:text-white';
+          ? 'cursor-pointer bg-ink px-3 py-1.5 font-semibold text-white transition-colors'
+          : 'cursor-pointer bg-surface px-3 py-1.5 font-semibold text-ink transition-colors hover:bg-surface-subtle';
         btnDetuned.className = detuned
-          ? 'cursor-pointer rounded px-3 py-1.5 font-medium transition-colors bg-felt text-white'
-          : 'cursor-pointer rounded px-3 py-1.5 font-medium transition-colors text-white/70 hover:text-white';
-      }
-      if (modeIndicator) {
-        modeIndicator.textContent = detuned ? 'Mode: Sedikit fals (+12c)' : 'Mode: Selaras (0c)';
+          ? 'cursor-pointer border-l border-ink bg-ink px-3 py-1.5 font-semibold text-white transition-colors'
+          : 'cursor-pointer border-l border-ink bg-surface px-3 py-1.5 font-semibold text-ink transition-colors hover:bg-surface-subtle';
       }
     }
 

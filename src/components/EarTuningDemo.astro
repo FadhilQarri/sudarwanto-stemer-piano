@@ -1,116 +1,96 @@
----
-interface Props {
-  compact?: boolean;
-}
+<section class="grid grid-cols-1 border-b border-ink bg-surface md:grid-cols-12" id="dengar-bedanya">
+  <div class="border-b border-ink p-8 sm:p-12 md:col-span-5 md:border-r md:border-b-0 lg:p-14">
+    <h2 class="text-2xl font-bold tracking-[-0.025em] text-ink sm:text-3xl">
+      Dengar bedanya nada fals dan selaras
+    </h2>
+    <p class="mt-4 text-sm leading-relaxed text-ink-muted sm:text-[15px]">
+      Setiap tuts piano akustik memukul 2–3 senar sekaligus. Ketika salah satu senar sedikit turun, telinga mendengar getaran naik-turun (<em>beat</em>). Saat menyetem dengan pendengaran, senar diselaraskan sampai getaran itu benar-benar tenang.
+    </p>
+    <p class="mt-3 text-sm leading-relaxed text-ink-muted sm:text-[15px]">
+      Putar nada uji di samping, lalu geser dial ke <strong class="font-semibold text-ink">0 cents</strong> untuk mendengar sendiri bedanya.
+    </p>
+  </div>
 
-const { compact = false } = Astro.props;
----
+  <div class="bg-surface-subtle p-6 sm:p-10 md:col-span-7 lg:p-14">
+    <div class="border border-ink bg-surface p-6 sm:p-8">
+      <!-- Mode Switch -->
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-ink pb-5">
+        <div class="inline-flex border border-ink text-xs" role="group" aria-label="Pilih nada uji">
+          <button
+            type="button"
+            id="ear-mode-unison"
+            class="cursor-pointer bg-ink px-3 py-1.5 font-semibold text-white transition-colors"
+            aria-pressed="true"
+          >
+            Unison A4 (440 Hz)
+          </button>
+          <button
+            type="button"
+            id="ear-mode-chord"
+            class="cursor-pointer border-l border-ink bg-surface px-3 py-1.5 font-semibold text-ink transition-colors hover:bg-surface-subtle"
+            aria-pressed="false"
+          >
+            Akor C mayor
+          </button>
+        </div>
 
-<section class={compact ? '' : 'border-y border-border-hairline bg-surface-subtle py-16 sm:py-20'} id="dengar-bedanya">
-  <div class={compact ? '' : 'container-page'}>
-    <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-14">
-      <div class="lg:col-span-5">
-        <h2 class="text-2xl font-bold tracking-[-0.025em] text-ink sm:text-3xl">
-          Dengar bedanya nada fals dan selaras
-        </h2>
-        <p class="mt-3 text-sm leading-relaxed text-ink-muted sm:text-[15px]">
-          Setiap tuts piano akustik memukul 2–3 senar sekaligus. Ketika salah satu senar sedikit turun, telinga mendengar getaran naik-turun (<em>beat</em>). Saat menyetem dengan pendengaran, senar diselaraskan sampai getaran itu benar-benar tenang.
-        </p>
-        <p class="mt-3 text-sm leading-relaxed text-ink-muted sm:text-[15px]">
-          Putar nada uji di samping, lalu geser dial ke <strong class="font-semibold text-ink">0 cents</strong> untuk mendengar sendiri bedanya.
-        </p>
+        <span id="ear-status-badge" class="border border-ink px-2.5 py-1 text-xs font-bold tabular-nums text-ink">
+          Fals (+10 cents)
+        </span>
       </div>
 
-      <div class="lg:col-span-7">
-        <div class="rounded-lg border border-border-hairline bg-surface p-6 sm:p-8">
-          <!-- Mode switch -->
-          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-border-hairline pb-5">
-            <div class="inline-flex rounded-md border border-border-hairline bg-surface-subtle p-0.5 text-xs" role="group" aria-label="Pilih nada uji">
-              <button
-                type="button"
-                id="ear-mode-unison"
-                class="cursor-pointer rounded bg-ink px-3 py-1.5 font-medium text-white transition-colors"
-                aria-pressed="true"
-              >
-                Unison A4 (440 Hz)
-              </button>
-              <button
-                type="button"
-                id="ear-mode-chord"
-                class="cursor-pointer rounded px-3 py-1.5 font-medium text-ink-muted transition-colors hover:text-ink"
-                aria-pressed="false"
-              >
-                Akor C mayor
-              </button>
-            </div>
-
-            <span id="ear-status-badge" class="text-xs font-semibold tabular-nums text-felt">
-              Fals (+10 cents)
-            </span>
-          </div>
-
-          <!-- Big Detune Readout -->
-          <div class="mt-6 flex items-baseline justify-between gap-4">
-            <div>
-              <p class="text-xs text-ink-soft">Selisih dua senar unison</p>
-              <p id="ear-cents-readout" class="mt-1 text-3xl font-bold tracking-tight text-ink tabular-nums sm:text-4xl">
-                +10 cents
-              </p>
-            </div>
-            <div class="text-right">
-              <p class="text-xs text-ink-soft">Perkiraan beat</p>
-              <p id="ear-beat-readout" class="mt-1 text-base font-semibold text-ink tabular-nums">
-                2.5 / detik
-              </p>
-            </div>
-          </div>
-
-          <!-- Range Slider -->
-          <div class="mt-6">
-            <label for="ear-detune-slider" class="sr-only">Atur selisih nada dalam satuan cents</label>
-            <input
-              type="range"
-              id="ear-detune-slider"
-              class="tuning-slider"
-              min="-18"
-              max="18"
-              step="1"
-              value="10"
-            />
-            <div class="mt-2 flex justify-between text-[11px] text-ink-soft tabular-nums">
-              <span>-18c (turun)</span>
-              <span>0c (selaras)</span>
-              <span>+18c (naik)</span>
-            </div>
-          </div>
-
-          <!-- Visual Beat Pulse Bar -->
-          <div class="mt-6 overflow-hidden rounded border border-border-hairline bg-surface-subtle p-2">
-            <canvas
-              id="ear-beat-canvas"
-              class="block h-12 w-full"
-              aria-label="Visualisasi getaran beat dua senar"
-            ></canvas>
-          </div>
-
-          <!-- Controls -->
-          <div class="mt-6 flex flex-wrap gap-3">
-            <button
-              type="button"
-              id="ear-play-btn"
-              class="cursor-pointer inline-flex items-center justify-center gap-2 rounded-lg bg-ink px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-ink/85"
-            >
-              <span id="ear-play-label">Putar nada uji</span>
-            </button>
-            <button
-              type="button"
-              id="ear-lock-btn"
-              class="btn-secondary cursor-pointer px-5 py-2.5 text-sm"
-            >
-              Kunci ke 0c (Selaras)
-            </button>
-          </div>
+      <!-- Readout -->
+      <div class="mt-6 flex items-baseline justify-between gap-4">
+        <div>
+          <p class="text-xs text-ink-soft">Selisih dua senar unison</p>
+          <p id="ear-cents-readout" class="mt-1 text-3xl font-bold tracking-tight text-ink tabular-nums sm:text-4xl">
+            +10 cents
+          </p>
         </div>
+        <div class="text-right">
+          <p class="text-xs text-ink-soft">Perkiraan beat</p>
+          <p id="ear-beat-readout" class="mt-1 text-base font-bold text-ink tabular-nums">
+            2.5 / detik
+          </p>
+        </div>
+      </div>
+
+      <!-- Range Slider -->
+      <div class="mt-6">
+        <label for="ear-detune-slider" class="sr-only">Atur selisih nada dalam satuan cents</label>
+        <input
+          type="range"
+          id="ear-detune-slider"
+          class="tuning-slider"
+          min="-18"
+          max="18"
+          step="1"
+          value="10"
+        />
+        <div class="mt-2 flex justify-between text-[11px] text-ink-soft tabular-nums">
+          <span>-18c</span>
+          <span>0c (selaras)</span>
+          <span>+18c</span>
+        </div>
+      </div>
+
+      <!-- Beat Wave Box -->
+      <div class="mt-6 border border-ink bg-ink p-2">
+        <canvas
+          id="ear-beat-canvas"
+          class="block h-12 w-full"
+          aria-label="Visualisasi getaran beat dua senar"
+        ></canvas>
+      </div>
+
+      <!-- Controls -->
+      <div class="mt-6 flex flex-wrap gap-3">
+        <button type="button" id="ear-play-btn" class="btn-whatsapp cursor-pointer px-5 py-2.5 text-sm">
+          <span id="ear-play-label">Putar nada uji</span>
+        </button>
+        <button type="button" id="ear-lock-btn" class="btn-secondary cursor-pointer px-5 py-2.5 text-sm">
+          Kunci ke 0c (Selaras)
+        </button>
       </div>
     </div>
   </div>
@@ -153,11 +133,11 @@ const { compact = false } = Astro.props;
       }
       if (statusBadge) {
         if (cents === 0) {
-          statusBadge.textContent = 'Selaras (0 cents)';
-          statusBadge.className = 'text-xs font-semibold tabular-nums text-whatsapp';
+          statusBadge.textContent = 'Selaras (0c)';
+          statusBadge.className = 'border border-ink bg-ink px-2.5 py-1 text-xs font-bold tabular-nums text-white';
         } else {
-          statusBadge.textContent = `Fals (${sign}${cents} cents)`;
-          statusBadge.className = 'text-xs font-semibold tabular-nums text-felt';
+          statusBadge.textContent = `Fals (${sign}${cents}c)`;
+          statusBadge.className = 'border border-ink bg-surface px-2.5 py-1 text-xs font-bold tabular-nums text-ink';
         }
       }
       voices.forEach((v) => {
@@ -181,7 +161,8 @@ const { compact = false } = Astro.props;
       const { width, height } = beatCanvas;
       c2d.clearRect(0, 0, width, height);
 
-      c2d.strokeStyle = cents === 0 ? '#15803D' : '#7A1E24';
+      c2d.strokeStyle = cents === 0 ? '#ffffff' : '#a3a3a3';
+      c2d.setLineDash(cents === 0 ? [] : [6, 3]);
       c2d.lineWidth = Math.max(1.8, (window.devicePixelRatio || 1) * 1.15);
       c2d.beginPath();
 
@@ -190,13 +171,13 @@ const { compact = false } = Astro.props;
       for (let x = 0; x <= width; x += 2) {
         const t = x / width;
         const carrier = Math.sin(2 * Math.PI * cycles * t + phase);
-        // Envelope shows the beating amplitude wobble proportional to detune cents
         const envelope = beatFactor === 0 ? 0.8 : 0.25 + 0.7 * Math.abs(Math.cos(Math.PI * (0.6 + beatFactor * 4.2) * t - phase * 0.18));
         const y = height / 2 + carrier * envelope * (height * 0.38);
         if (x === 0) c2d.moveTo(x, y);
         else c2d.lineTo(x, y);
       }
       c2d.stroke();
+      c2d.setLineDash([]);
 
       if (!prefersReduced) {
         phase += isPlaying ? 0.14 : 0.04;
@@ -283,11 +264,11 @@ const { compact = false } = Astro.props;
         modeUnison.setAttribute('aria-pressed', String(next === 'unison'));
         modeChord.setAttribute('aria-pressed', String(next === 'chord'));
         modeUnison.className = next === 'unison'
-          ? 'cursor-pointer rounded bg-ink px-3 py-1.5 font-medium text-white transition-colors'
-          : 'cursor-pointer rounded px-3 py-1.5 font-medium text-ink-muted transition-colors hover:text-ink';
+          ? 'cursor-pointer bg-ink px-3 py-1.5 font-semibold text-white transition-colors'
+          : 'cursor-pointer bg-surface px-3 py-1.5 font-semibold text-ink transition-colors hover:bg-surface-subtle';
         modeChord.className = next === 'chord'
-          ? 'cursor-pointer rounded bg-ink px-3 py-1.5 font-medium text-white transition-colors'
-          : 'cursor-pointer rounded px-3 py-1.5 font-medium text-ink-muted transition-colors hover:text-ink';
+          ? 'cursor-pointer border-l border-ink bg-ink px-3 py-1.5 font-semibold text-white transition-colors'
+          : 'cursor-pointer border-l border-ink bg-surface px-3 py-1.5 font-semibold text-ink transition-colors hover:bg-surface-subtle';
       }
       updateReadouts();
       if (isPlaying) startAudio();
