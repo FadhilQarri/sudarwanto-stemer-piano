@@ -36,29 +36,28 @@ export interface FaqItem {
 
 export const SITE = {
   name: 'Sudarwanto Stemer Piano',
-  tagline: 'Tuning Piano Akustik dengan Pendengaran',
+  tagline: 'Jasa stem piano panggilan dengan pendengaran',
   description:
-    'Layanan khusus tuning (stem) piano akustik dengan pendengaran oleh Bapak Sudarwanto. Berbasis di Cibodas Baru, Kota Tangerang, melayani panggilan ke seluruh Jadetabek.',
+    'Jasa tuning (stem) piano akustik Upright dan Grand dengan pendengaran oleh Bapak Sudarwanto. Rumah di Cibodas Baru, Kota Tangerang. Melayani panggilan area Jadetabek.',
   phoneDisplay: '0813-8861-2734',
   whatsappNumber: '6281388612734',
   address:
     'Jl. Hanila IV, RT.006/RW.007, Cibodas Baru, Kec. Cibodas, Kota Tangerang, Banten 15138',
   plusCode: 'QJX3+5G Cibodas Baru, Kota Tangerang, Banten',
-  hours:
-    'Buka setiap hari hingga pukul 22.00 WIB (penjadwalan kunjungan melalui WhatsApp)',
+  hours: 'Buka setiap hari sampai pukul 22.00 WIB',
   mapsUrl: 'https://share.google/SueXUZhH6L4FGOWV2',
   mapsEmbedUrl:
     'https://maps.google.com/maps?q=Jl.+Hanila+IV,+RT.006%2FRW.007,+Cibodas+Baru,+Kec.+Cibodas,+Kota+Tangerang,+Banten+15138&t=&z=16&ie=UTF8&iwloc=&output=embed',
-  serviceAreaSummary: 'Melayani Jadetabek (Jakarta, Depok, Tangerang, Bekasi)',
+  serviceAreaSummary: 'Jakarta, Depok, Tangerang, Bekasi',
 } as const;
 
 export const NAV_LINKS: NavLink[] = [
   { label: 'Beranda', href: '/' },
-  { label: 'Layanan & Harga', href: '/layanan' },
+  { label: 'Tarif', href: '/layanan' },
   { label: 'Galeri', href: '/galeri' },
   { label: 'Tentang', href: '/tentang' },
-  { label: 'Area Layanan', href: '/area-layanan' },
-  { label: 'Kontak & FAQ', href: '/kontak' },
+  { label: 'Area', href: '/area-layanan' },
+  { label: 'Kontak', href: '/kontak' },
 ];
 
 export const SERVICES: ServiceItem[] = [
@@ -67,15 +66,15 @@ export const SERVICES: ServiceItem[] = [
     name: 'Upright Piano',
     priceFormatted: 'Rp 350.000',
     priceNumber: 350000,
-    duration: 'Sekitar 60–90 menit',
+    duration: '60–90 menit',
     description:
-      'Penyeteman nada menyeluruh untuk piano tegak (upright piano) menggunakan pendengaran guna menghasilkan resonansi yang jernih, selaras, dan nyaman dimainkan di rumah maupun ruang belajar.',
+      'Stem seluruh tuts piano tegak (upright) menggunakan pendengaran langsung, dengan acuan A440 Hz. Harga di luar ongkos transport.',
     image: '/images/upright-piano.png',
     highlights: [
-      'Tuning menyeluruh seluruh tuts dengan pendengaran',
-      'Acuan nada standar konser A440 Hz',
-      'Penyelarasan unison, oktaf, dan harmoni antar-nada',
-      'Tarif transparan, di luar ongkos transport',
+      'Penyetelan semua tuts dari bas sampai nada tinggi',
+      'Acuan standar A440 Hz',
+      'Penyetelan unison dan oktaf dengan telinga',
+      'Belum termasuk ongkos transport',
     ],
   },
   {
@@ -83,25 +82,25 @@ export const SERVICES: ServiceItem[] = [
     name: 'Grand Piano',
     priceFormatted: 'Rp 500.000',
     priceNumber: 500000,
-    duration: 'Sekitar 90–120 menit',
+    duration: '90–120 menit',
     description:
-      'Penyeteman nada presisi untuk baby grand hingga concert grand piano dengan pendekatan pendengaran yang menjaga karakter resonansi alami papan suara serta keseimbangan tangga nada.',
+      'Stem menyeluruh untuk baby grand maupun grand piano dengan pendengaran langsung, menyesuaikan resonansi papan suara. Harga di luar ongkos transport.',
     image: '/images/grand-piano.png',
     highlights: [
-      'Tuning menyeluruh untuk baby grand hingga grand piano',
-      'Acuan nada standar konser A440 Hz',
-      'Kepekaan tinggi pada resonansi dan overtone alami',
-      'Tarif transparan, di luar ongkos transport',
+      'Untuk baby grand sampai concert grand',
+      'Acuan standar A440 Hz',
+      'Disesuaikan dengan karakter resonansi tiap unit',
+      'Belum termasuk ongkos transport',
     ],
   },
 ];
 
 export const SERVICE_AREAS: ServiceArea[] = [
   {
-    name: 'Tangerang & Sekitarnya',
-    zone: 'Area Terdekat',
+    name: 'Tangerang',
+    zone: 'Paling dekat',
     details:
-      'Berangkat langsung dari Cibodas Baru, Kota Tangerang, sehingga jadwal kunjungan dapat diatur lebih fleksibel dengan ongkos transport yang paling ringan.',
+      'Berangkat dari Cibodas Baru, Kota Tangerang. Jadwal paling mudah diatur dan ongkos transport paling ringan.',
     examples: [
       'Cibodas',
       'Karawaci',
@@ -115,9 +114,9 @@ export const SERVICE_AREAS: ServiceArea[] = [
   },
   {
     name: 'Jakarta',
-    zone: 'Seluruh Wilayah DKI',
+    zone: 'DKI Jakarta',
     details:
-      'Melayani panggilan tuning piano akustik ke rumah tinggal, sekolah musik, studio latihan, dan tempat ibadah di seluruh wilayah Jakarta.',
+      'Menerima panggilan ke rumah, studio latihan, sekolah musik, dan ruang ibadah di seluruh Jakarta.',
     examples: [
       'Jakarta Barat',
       'Jakarta Selatan',
@@ -128,16 +127,16 @@ export const SERVICE_AREAS: ServiceArea[] = [
   },
   {
     name: 'Depok',
-    zone: 'Jadetabek Selatan',
+    zone: 'Jadetabek selatan',
     details:
-      'Kunjungan terjadwal ke kawasan perumahan dan studio di Kota Depok dengan konfirmasi waktu serta ongkos transport sejak awal melalui WhatsApp.',
+      'Kunjungan terjadwal ke perumahan dan studio di Depok. Ongkos transport dikabarkan dulu sebelum berangkat.',
     examples: ['Margonda', 'Cinere', 'Sawangan', 'Beji', 'Cimanggis'],
   },
   {
     name: 'Bekasi',
-    zone: 'Jadetabek Timur',
+    zone: 'Jadetabek timur',
     details:
-      'Melayani permintaan tuning untuk area Kota maupun Kabupaten Bekasi dengan penjadwalan yang rapi agar waktu kunjungan tetap tepat.',
+      'Melayani area Kota maupun Kabupaten Bekasi dengan kesepakatan hari dan jam lewat WhatsApp.',
     examples: [
       'Bekasi Barat',
       'Bekasi Selatan',
@@ -146,102 +145,86 @@ export const SERVICE_AREAS: ServiceArea[] = [
       'Summarecon Bekasi',
     ],
   },
-  {
-    name: 'Catatan Ongkos Transport',
-    zone: 'Transparan di Awal',
-    details:
-      'Tarif tuning Upright Piano (Rp 350.000) dan Grand Piano (Rp 500.000) belum termasuk ongkos transport. Nominal transport dihitung berdasarkan jarak dari Cibodas Baru, Kota Tangerang, dan selalu diinformasikan sebelum jadwal disepakati.',
-    examples: [
-      'Titik berangkat: Cibodas Baru',
-      'Dikonfirmasi via WhatsApp',
-      'Tanpa biaya tersembunyi',
-    ],
-  },
 ];
 
 export const GALLERY_ITEMS: GalleryItem[] = [
   {
     src: '/images/hero-piano.png',
-    alt: 'Piano akustik di ruangan tenang dengan pencahayaan alami yang hangat',
-    title: 'Harmoni untuk Ruang Rumah Anda',
-    caption:
-      'Suasana tenang dan pencahayaan yang nyaman membantu proses pendengaran nada berlangsung lebih jernih dan fokus.',
+    alt: 'Piano akustik di ruang keluarga yang tenang dan terang',
+    title: 'Ruang piano di rumah',
+    caption: 'Suasana yang tenang memudahkan proses mendengar nada saat stem berlangsung.',
     category: 'Suasana',
   },
   {
     src: '/images/upright-piano.png',
-    alt: 'Upright piano akustik kayu klasik siap disetem di ruang keluarga',
-    title: 'Upright Piano — Rp 350.000',
-    caption:
-      'Penyeteman menyeluruh untuk piano tegak rumahan maupun ruang les musik agar setiap tuts kembali selaras.',
-    category: 'Upright Piano',
+    alt: 'Bagian dalam upright piano akustik yang terbuka',
+    title: 'Upright piano',
+    caption: 'Stem piano tegak (upright) Rp 350.000 per sesi, di luar ongkos transport.',
+    category: 'Upright',
   },
   {
     src: '/images/grand-piano.png',
-    alt: 'Grand piano hitam mengilap dengan tutup terbuka di ruang akustik lapang',
-    title: 'Grand Piano — Rp 500.000',
-    caption:
-      'Penyeteman grand piano dengan ketelitian terhadap resonansi panjang, keseimbangan bas, hingga kejernihan oktaf atas.',
-    category: 'Grand Piano',
+    alt: 'Grand piano dengan tutup terbuka di ruangan terang',
+    title: 'Grand piano',
+    caption: 'Stem grand piano Rp 500.000 per sesi, di luar ongkos transport.',
+    category: 'Grand',
   },
   {
     src: '/images/tuning-tools.png',
-    alt: 'Peralatan tuning piano seperti tuning hammer dan mute wedge di atas permukaan kayu',
-    title: 'Peralatan Tuning Profesional',
-    caption:
-      'Tuning hammer dan rubber mute dipilih secara teliti untuk mendukung penyeteman yang stabil dan aman bagi pinblock.',
+    alt: 'Peralatan stem piano berupa kunci tuning, karet peredam, dan garpu tala',
+    title: 'Peralatan stem',
+    caption: 'Kunci tuning, karet peredam (mute), dan garpu tala yang dibawa saat kunjungan.',
     category: 'Peralatan',
   },
   {
     src: '/images/tuning-by-ear.png',
-    alt: 'Tangan stemer menyetel senar piano akustik dengan penuh konsentrasi',
-    title: 'Ketelitian Tuning dengan Pendengaran',
-    caption:
-      'Setiap nada diselaraskan dengan mendengarkan detak gelombang (beat) secara langsung sehingga harmoni terdengar alami.',
-    category: 'Proses Tuning',
+    alt: 'Tangan stemer memutar pin tuning di dalam piano akustik',
+    title: 'Menyetel dengan pendengaran',
+    caption: 'Setiap senar didengarkan langsung sampai getaran nadanya rata dan bersih.',
+    category: 'Proses',
   },
 ];
 
 export const FAQS: FaqItem[] = [
   {
-    question: 'Apa keunggulan tuning piano dengan pendengaran?',
+    question: 'Kenapa disetem pakai pendengaran, bukan aplikasi atau alat?',
     answer:
-      'Tuning dengan pendengaran (tuning by ear) memungkinkan stemer menyesuaikan harmoni, resonansi alami papan suara, serta overtone khas dari masing-masing piano. Hasilnya bukan sekadar tepat secara angka, tetapi juga terdengar hangat, hidup, dan menyatu saat dimainkan bersama-sama dalam satu akord.',
+      'Setiap piano akustik punya panjang senar dan resonansi papan suara yang sedikit berbeda. Dengan mendengarkan langsung, suara antar tuts dan akor terdengar lebih pas dan enak di telinga, bukan cuma cocok di layar angka.',
   },
   {
-    question: 'Berapa tarif jasa tuning piano di Sudarwanto Stemer Piano?',
+    question: 'Berapa tarif stem piano di sini?',
     answer:
-      'Tarif jasa tuning untuk Upright Piano adalah Rp 350.000 dan untuk Grand Piano adalah Rp 500.000. Harga tersebut berlaku per unit piano dan berada di luar ongkos transport kunjungan.',
+      'Upright piano Rp 350.000 dan grand piano Rp 500.000 per unit. Tarif tersebut belum termasuk ongkos transport ke lokasi.',
   },
   {
-    question: 'Bagaimana perhitungan ongkos transport untuk wilayah Jadetabek?',
+    question: 'Berapa ongkos transport ke lokasi saya?',
     answer:
-      'Ongkos transport disesuaikan dengan jarak lokasi dari titik berangkat di Cibodas Baru, Kota Tangerang. Cukup kirimkan nama kecamatan atau titik lokasi melalui WhatsApp, dan kami akan menginformasikan total estimasi biaya secara transparan sebelum jadwal dikunci.',
+      'Ongkos dihitung sesuai jarak dari rumah kami di Cibodas Baru, Kota Tangerang. Kirimkan nama kecamatan atau titik lokasi lewat WhatsApp, nanti nominalnya kami infokan dulu sebelum jadwal disepakati.',
   },
   {
-    question: 'Berapa lama proses penyeteman satu unit piano?',
+    question: 'Berapa lama waktu pengerjaannya?',
     answer:
-      'Rata-rata proses tuning memakan waktu sekitar 60 hingga 90 menit untuk upright piano, dan 90 hingga 120 menit untuk grand piano, tergantung kondisi terakhir kestabilan nada piano Anda.',
+      'Untuk upright piano biasanya 60 sampai 90 menit. Untuk grand piano sekitar 90 sampai 120 menit, tergantung seberapa jauh nada piano sudah turun.',
   },
   {
-    question: 'Seberapa sering piano akustik sebaiknya disetem?',
+    question: 'Seberapa sering piano perlu disetem?',
     answer:
-      'Untuk pemakaian rumahan yang wajar, piano akustik idealnya disetem setiap 6 bulan sekali atau minimal setahun sekali. Jika piano berada di ruangan dengan perubahan suhu dan kelembapan yang cukup besar, atau baru dipindahkan ke tempat baru, penyeteman berkala sangat disarankan agar nada tetap stabil.',
+      'Kalau dipakai normal di rumah, idealnya setiap 6 bulan sekali atau minimal setahun sekali. Setelah piano dipindahkan ke ruangan baru, biasanya juga perlu disetem ulang.',
   },
   {
-    question: 'Apa yang perlu disiapkan sebelum stemer tiba?',
+    question: 'Apa yang perlu disiapkan sebelum Bapak datang?',
     answer:
-      'Mohon kosongkan barang-barang di atas tutup piano (seperti bingkai foto, vas, atau buku) agar getaran tidak mengganggu resonansi. Selain itu, usahakan suasana ruangan cukup tenang selama proses penyeteman karena kami mengandalkan pendengaran langsung.',
+      'Mohon turunkan dulu barang di atas piano seperti vas, foto, atau buku supaya tidak ikut bergetar. Selama proses stem, usahakan ruangan agak tenang karena pengerjaan mengandalkan pendengaran.',
   },
   {
-    question: 'Bagaimana cara memesan jadwal kunjungan?',
+    question: 'Bagaimana cara pesan jadwal?',
     answer:
-      'Pemesanan dapat dilakukan langsung melalui WhatsApp di 0813-8861-2734 atau lewat formulir pemesanan di halaman Kontak. Anda cukup menyebutkan jenis piano, alamat/wilayah di Jadetabek, serta hari dan jam yang diinginkan.',
+      'Langsung chat WhatsApp ke 0813-8861-2734 atau isi formulir di halaman Kontak. Cukup sebutkan jenis piano, alamat/area, dan hari yang diinginkan.',
   },
 ];
 
 export function buildWhatsAppUrl(
-  message = 'Halo Bapak Sudarwanto, saya ingin menanyakan jadwal tuning piano akustik.'
+  message = 'Halo Pak Sudarwanto, saya mau tanya jadwal stem piano.'
 ): string {
   return `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }

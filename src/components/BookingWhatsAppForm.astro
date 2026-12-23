@@ -15,26 +15,25 @@ const cities = [
 ];
 ---
 
-<div class="rounded-2xl border border-border-subtle bg-surface p-6 shadow-xs sm:p-8">
+<div class="border-t border-border-hairline pt-6 sm:border sm:border-border-hairline sm:rounded-lg sm:bg-surface sm:p-8">
   <div class="mb-6">
-    <h2 class="font-serif text-2xl font-normal tracking-tight text-ink sm:text-3xl">
-      Pesan jadwal tuning
+    <h2 class="text-xl font-bold tracking-tight text-ink sm:text-2xl">
+      Pesan jadwal via WhatsApp
     </h2>
-    <p class="mt-2 text-sm leading-relaxed text-ink-muted">
-      Lengkapi data singkat di bawah ini. Pesan akan langsung tersusun dan terbuka di WhatsApp menuju
-      <span class="font-medium text-ink">{SITE.phoneDisplay}</span> untuk konfirmasi jadwal dan ongkos transport.
+    <p class="mt-1.5 text-sm leading-relaxed text-ink-muted">
+      Isi singkat data di bawah, nanti pesan otomatis terbuka ke nomor <span class="font-medium text-ink tabular-nums">{SITE.phoneDisplay}</span>.
     </p>
   </div>
 
   <form
     id="wa-booking-form"
-    class="space-y-5"
+    class="space-y-4"
     data-whatsapp={SITE.whatsappNumber}
     novalidate
   >
     <div>
       <label for="booking-name" class="block text-sm font-medium text-ink">
-        Nama lengkap <span class="text-accent">*</span>
+        Nama
       </label>
       <input
         type="text"
@@ -43,25 +42,25 @@ const cities = [
         required
         maxlength="80"
         autocomplete="name"
-        placeholder="Contoh: Ibu Rina / Bapak Budi"
-        class="mt-1.5 block w-full rounded-xl border border-border-subtle bg-surface-warm/50 px-4 py-3 text-sm text-ink placeholder:text-ink-muted/60 transition focus:border-accent focus:bg-surface focus:outline-none focus:ring-2 focus:ring-accent/20"
+        placeholder="Contoh: Ibu Rina / Pak Budi"
+        class="mt-1.5 block w-full rounded-md border border-border-hairline bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-soft/70 transition focus:border-ink focus:outline-none focus:ring-1 focus:ring-ink"
       />
     </div>
 
-    <div class="grid gap-5 sm:grid-cols-2">
+    <div class="grid gap-4 sm:grid-cols-2">
       <div>
         <label for="booking-piano" class="block text-sm font-medium text-ink">
-          Jenis piano <span class="text-accent">*</span>
+          Jenis piano
         </label>
         <select
           id="booking-piano"
           name="pianoType"
           required
-          class="mt-1.5 block w-full rounded-xl border border-border-subtle bg-surface-warm/50 px-4 py-3 text-sm text-ink transition focus:border-accent focus:bg-surface focus:outline-none focus:ring-2 focus:ring-accent/20"
+          class="mt-1.5 block w-full rounded-md border border-border-hairline bg-surface px-3.5 py-2.5 text-sm text-ink transition focus:border-ink focus:outline-none focus:ring-1 focus:ring-ink"
         >
           {SERVICES.map((service) => (
             <option
-              value={`${service.name} — ${service.priceFormatted}`}
+              value={`${service.name} (${service.priceFormatted})`}
               data-price={service.priceFormatted}
               data-label={service.name}
             >
@@ -73,13 +72,13 @@ const cities = [
 
       <div>
         <label for="booking-city" class="block text-sm font-medium text-ink">
-          Kota atau wilayah <span class="text-accent">*</span>
+          Kota / wilayah
         </label>
         <select
           id="booking-city"
           name="city"
           required
-          class="mt-1.5 block w-full rounded-xl border border-border-subtle bg-surface-warm/50 px-4 py-3 text-sm text-ink transition focus:border-accent focus:bg-surface focus:outline-none focus:ring-2 focus:ring-accent/20"
+          class="mt-1.5 block w-full rounded-md border border-border-hairline bg-surface px-3.5 py-2.5 text-sm text-ink transition focus:border-ink focus:outline-none focus:ring-1 focus:ring-ink"
         >
           {cities.map((city) => (
             <option value={city}>{city}</option>
@@ -90,7 +89,7 @@ const cities = [
 
     <div>
       <label for="booking-address" class="block text-sm font-medium text-ink">
-        Alamat atau area singkat <span class="text-accent">*</span>
+        Alamat / area singkat
       </label>
       <input
         type="text"
@@ -99,14 +98,14 @@ const cities = [
         required
         maxlength="160"
         autocomplete="street-address"
-        placeholder="Contoh: Perumahan Banjar Wijaya, Cipondoh"
-        class="mt-1.5 block w-full rounded-xl border border-border-subtle bg-surface-warm/50 px-4 py-3 text-sm text-ink placeholder:text-ink-muted/60 transition focus:border-accent focus:bg-surface focus:outline-none focus:ring-2 focus:ring-accent/20"
+        placeholder="Contoh: Banjar Wijaya, Cipondoh"
+        class="mt-1.5 block w-full rounded-md border border-border-hairline bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-soft/70 transition focus:border-ink focus:outline-none focus:ring-1 focus:ring-ink"
       />
     </div>
 
     <div>
       <label for="booking-schedule" class="block text-sm font-medium text-ink">
-        Pilihan hari dan jadwal <span class="text-accent">*</span>
+        Hari / jam yang diinginkan
       </label>
       <input
         type="text"
@@ -114,53 +113,47 @@ const cities = [
         name="schedule"
         required
         maxlength="100"
-        placeholder="Contoh: Sabtu pagi sekitar pukul 10.00 WIB"
-        class="mt-1.5 block w-full rounded-xl border border-border-subtle bg-surface-warm/50 px-4 py-3 text-sm text-ink placeholder:text-ink-muted/60 transition focus:border-accent focus:bg-surface focus:outline-none focus:ring-2 focus:ring-accent/20"
+        placeholder="Contoh: Sabtu pagi jam 10.00 WIB"
+        class="mt-1.5 block w-full rounded-md border border-border-hairline bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-soft/70 transition focus:border-ink focus:outline-none focus:ring-1 focus:ring-ink"
       />
     </div>
 
     <div>
       <label for="booking-notes" class="block text-sm font-medium text-ink">
-        Catatan tambahan <span class="font-normal text-ink-muted">(opsional)</span>
+        Catatan <span class="font-normal text-ink-soft">(opsional)</span>
       </label>
       <textarea
         id="booking-notes"
         name="notes"
         rows="3"
         maxlength="300"
-        placeholder="Contoh: Merek piano, kapan terakhir di-tuning, atau patokan lokasi"
-        class="mt-1.5 block w-full resize-none rounded-xl border border-border-subtle bg-surface-warm/50 px-4 py-3 text-sm text-ink placeholder:text-ink-muted/60 transition focus:border-accent focus:bg-surface focus:outline-none focus:ring-2 focus:ring-accent/20"
+        placeholder="Contoh: merek piano atau terakhir kali disetem"
+        class="mt-1.5 block w-full resize-none rounded-md border border-border-hairline bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-soft/70 transition focus:border-ink focus:outline-none focus:ring-1 focus:ring-ink"
       ></textarea>
     </div>
 
-    <div class="rounded-xl border border-border-subtle bg-surface-warm p-4 sm:p-5">
-      <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+    <div class="border-y border-border-hairline py-4">
+      <div class="flex items-baseline justify-between gap-4">
         <div>
-          <p class="text-xs font-medium text-ink-muted">
-            Estimasi biaya dasar tuning
-          </p>
-          <p id="booking-preview-label" class="mt-0.5 text-sm font-semibold text-ink">
+          <p class="text-xs text-ink-soft">Tarif dasar tuning</p>
+          <p id="booking-preview-label" class="text-sm font-semibold text-ink">
             {SERVICES[0].name}
           </p>
         </div>
-        <p id="booking-preview-price" class="font-serif text-2xl font-normal text-ink">
+        <p id="booking-preview-price" class="text-xl font-bold text-ink tabular-nums">
           {SERVICES[0].priceFormatted}
         </p>
       </div>
-      <p class="mt-2 border-t border-border-subtle pt-2 text-xs leading-relaxed text-ink-muted">
-        Biaya di atas adalah tarif dasar tuning <strong class="font-semibold text-ink">di luar ongkos transport</strong>.
-        Ongkos transport disesuaikan jarak dari Cibodas Baru, Kota Tangerang dan dikonfirmasi sebelum kunjungan.
+      <p class="mt-1.5 text-xs text-ink-soft">
+        Belum termasuk ongkos transport dari Cibodas Baru, Kota Tangerang.
       </p>
     </div>
 
-    <p id="booking-error" class="hidden rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-700" role="alert"></p>
+    <p id="booking-error" class="hidden rounded-md border border-red-200 bg-red-50 px-3 py-2 text-xs font-medium text-red-700" role="alert"></p>
 
-    <button
-      type="submit"
-      class="btn-whatsapp w-full cursor-pointer px-6 py-3.5 text-sm"
-    >
-      <WhatsAppIcon class="h-5 w-5 shrink-0" />
-      <span>Kirim jadwal via WhatsApp</span>
+    <button type="submit" class="btn-whatsapp w-full cursor-pointer px-5 py-3 text-sm">
+      <WhatsAppIcon class="h-4 w-4 shrink-0" />
+      <span>Lanjut ke WhatsApp</span>
     </button>
   </form>
 </div>
@@ -183,10 +176,8 @@ const cities = [
     if (!(pianoSelect instanceof HTMLSelectElement)) return;
     const selected = pianoSelect.options[pianoSelect.selectedIndex];
     if (!selected) return;
-    const label = selected.getAttribute('data-label') || selected.value;
-    const price = selected.getAttribute('data-price') || '';
-    if (previewLabel) previewLabel.textContent = label;
-    if (previewPrice) previewPrice.textContent = price;
+    if (previewLabel) previewLabel.textContent = selected.getAttribute('data-label') || selected.value;
+    if (previewPrice) previewPrice.textContent = selected.getAttribute('data-price') || '';
   }
 
   if (pianoSelect instanceof HTMLSelectElement) {
@@ -211,7 +202,7 @@ const cities = [
 
       if (!name || !address || !schedule) {
         if (errorBox) {
-          errorBox.textContent = 'Lengkapi nama, alamat/area singkat, dan pilihan jadwal terlebih dahulu.';
+          errorBox.textContent = 'Isi dulu nama, alamat/area singkat, dan hari yang diinginkan.';
           errorBox.classList.remove('hidden');
         }
         return;
@@ -223,25 +214,20 @@ const cities = [
       }
 
       const lines = [
-        'Halo Bapak Sudarwanto, saya ingin menjadwalkan tuning piano.',
+        'Halo Pak Sudarwanto, saya mau pesan jadwal stem piano.',
         '',
         `Nama: ${name}`,
-        `Jenis Piano: ${pianoType} (di luar ongkos transport)`,
-        `Kota/Wilayah: ${city}`,
-        `Alamat/Area: ${address}`,
-        `Pilihan Jadwal: ${schedule}`,
+        `Jenis piano: ${pianoType} (di luar transport)`,
+        `Wilayah: ${city}`,
+        `Alamat/area: ${address}`,
+        `Jadwal: ${schedule}`,
       ];
 
-      if (notes) {
-        lines.push(`Catatan Tambahan: ${notes}`);
-      }
-
+      if (notes) lines.push(`Catatan: ${notes}`);
       lines.push('');
-      lines.push('Mohon informasi ketersediaan jadwal dan estimasi ongkos transportnya. Terima kasih.');
+      lines.push('Bisa info jadwal yang kosong dan ongkos transportnya? Terima kasih.');
 
-      const message = encodeURIComponent(lines.join('\n'));
-      const url = `https://wa.me/${rawWa}?text=${message}`;
-      window.open(url, '_blank', 'noopener,noreferrer');
+      window.open(`https://wa.me/${rawWa}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener,noreferrer');
     });
   }
 </script>

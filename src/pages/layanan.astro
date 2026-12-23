@@ -5,233 +5,126 @@ import PricingCards from '../components/PricingCards.astro';
 import WhatsAppIcon from '../components/WhatsAppIcon.astro';
 import { SITE, buildWhatsAppUrl } from '../data/site';
 
-const earTuningPrinciples = [
+const visitSteps = [
   {
-    title: 'Harmoni & Resonansi Alami',
-    description:
-      'Setiap piano akustik memiliki karakter kayu dan papan suara (soundboard) yang unik. Penyetelan dengan pendengaran membantu menghasilkan keselarasan nada yang terasa hangat dan hidup.',
+    step: '1',
+    title: 'Cek kondisi awal nada',
+    text: 'Mendengarkan seluruh tuts dari bas sampai nada tinggi untuk melihat seberapa jauh nada sudah turun.',
   },
   {
-    title: 'Kepekaan Mendengar Beat Gelombang',
-    description:
-      'Penyetem mendengarkan secara saksama pertemuan gelombang suara (beat) antar senar agar setiap interval oktaf, kuint, dan kuart terdengar tenang serta seimbang.',
+    step: '2',
+    title: 'Pasang acuan tengah',
+    text: 'Menyetel oktaf acuan ke standar A440 Hz dengan garpu tala, lalu mengunci interval dengan telinga.',
   },
   {
-    title: 'Acuan Standar Konser A440 Hz',
-    description:
-      'Nada acuan diselaraskan ke standar A440 Hz sehingga piano nyaman digunakan untuk latihan harian, iringan vokal, maupun bermain bersama instrumen akustik lainnya.',
+    step: '3',
+    title: 'Stem seluruh tuts',
+    text: 'Menyelaraskan satu per satu senar dari register tengah ke nada rendah dan tinggi sampai unison bersih.',
   },
   {
-    title: 'Kenyamanan Unison di Setiap Tuts',
-    description:
-      'Pada bilah tuts bernada ganda atau rangkap tiga, seluruh senar diselaraskan dengan halus agar bunyi terdengar menyatu, bersih, dan jernih.',
-  },
-];
-
-const includedSteps = [
-  {
-    step: '01',
-    title: 'Pengecekan Awal Nada',
-    text: 'Mendengarkan kondisi nada secara menyeluruh dari register bas hingga treble untuk memetakan tingkat pergeseran nada.',
-  },
-  {
-    step: '02',
-    title: 'Penyetelan Oktaf Acuan',
-    text: 'Membangun fondasi tangga nada tengah menggunakan garpu tala sebagai referensi dan pendengaran untuk interval yang tepat.',
-  },
-  {
-    step: '03',
-    title: 'Tuning Seluruh Register',
-    text: 'Menyelaraskan seluruh rentang nada secara bertahap dari oktaf tengah ke nada rendah dan tinggi dengan transisi yang halus.',
-  },
-  {
-    step: '04',
-    title: 'Uji Harmoni Akhir',
-    text: 'Memainkan rangkaian akor dan perbandingan oktaf untuk memastikan keseimbangan resonansi di seluruh tuts piano.',
+    step: '4',
+    title: 'Uji akor dan oktaf',
+    text: 'Mencoba rangkaian akor di seluruh papan tuts untuk memastikan hasilnya rata sebelum sesi selesai.',
   },
 ];
 
 const preparationChecklist = [
-  'Siapkan suasana ruangan yang relatif tenang agar pendengaran dapat bekerja optimal saat proses tuning.',
-  'Kosongkan bagian atas tutup piano dari vas bunga, bingkai foto, buku, atau hiasan lain.',
-  'Pastikan area di depan dan sekitar piano memiliki ruang yang cukup untuk membuka panel serta bergerak leluasa.',
-  'Pastikan pencahayaan ruangan memadai agar bagian dalam piano dan pin tuning terlihat jelas.',
+  'Turunkan barang di atas piano (foto, vas, buku, pajangan) supaya tidak ikut bergetar.',
+  'Usahakan ruangan agak tenang saat pengerjaan karena penyetelan mengandalkan pendengaran.',
+  'Sediakan ruang kosong di depan piano agar tutup dan panel mudah dibuka.',
+  'Pastikan lampu ruangan cukup terang.',
 ];
 ---
 
 <BaseLayout
-  title={`Layanan & Harga — ${SITE.name}`}
-  description="Daftar harga transparan jasa tuning piano akustik dengan pendengaran untuk Upright Piano (Rp 350.000) dan Grand Piano (Rp 500.000), di luar ongkos transport. Melayani Jadetabek."
+  title={`Tarif & Layanan — ${SITE.name}`}
+  description="Daftar tarif jasa stem piano akustik dengan pendengaran: Upright Piano Rp 350.000 dan Grand Piano Rp 500.000 di luar ongkos transport. Melayani area Jadetabek."
   currentPath="/layanan"
 >
   <PageHeader
-    eyebrow="Layanan & Harga"
-    title="Tuning Piano Akustik dengan Pendengaran"
-    subtitle="Tarif transparan khusus jasa tuning piano Upright dan Grand di seluruh wilayah Jadetabek, di luar ongkos transport."
+    title="Tarif dan proses stem piano"
+    subtitle="Khusus jasa penyetelan (tuning) piano akustik dengan pendengaran untuk wilayah Jadetabek."
   />
 
-  <!-- Pricing Cards Section -->
-  <section class="bg-white py-14 sm:py-20">
-    <div class="mx-auto max-w-6xl px-5 sm:px-8">
-      <div class="mb-10 max-w-2xl">
-        <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[#8C6B3F]">
-          Daftar Tarif Dasar
-        </p>
-        <h2 class="mt-2 font-serif text-3xl tracking-tight text-[#1C1B19] sm:text-4xl">
-          Pilihan Layanan Tuning
-        </h2>
-        <p class="mt-3 text-sm leading-relaxed text-[#5B5751] sm:text-base">
-          Kami hanya berfokus pada penyetelan nada (<em>tuning</em>) piano akustik dengan pendengaran agar setiap sesi berjalan fokus dan teliti.
-        </p>
-      </div>
-
+  <section class="bg-surface py-14 sm:py-16">
+    <div class="container-page">
       <PricingCards />
     </div>
   </section>
 
-  <!-- How Tuning by Ear Works -->
-  <section class="border-y border-[#E6E2DC] bg-[#F6F5F2] py-14 sm:py-20">
-    <div class="mx-auto max-w-6xl px-5 sm:px-8">
-      <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-        <div class="lg:col-span-5">
-          <div class="overflow-hidden rounded-2xl border border-[#E6E2DC] bg-white">
-            <img
-              src="/images/tuning-by-ear.png"
-              alt="Penyetelan pin tuning piano akustik menggunakan tuas tuning dengan pendengaran"
-              class="aspect-[4/3] w-full object-cover"
-              loading="lazy"
-            />
-          </div>
-          <p class="mt-3 text-xs leading-relaxed text-[#5B5751]">
-            Pendekatan klasik yang mengutamakan ketelitian telinga terhadap harmoni dan resonansi instrumen.
-          </p>
-        </div>
-
-        <div class="lg:col-span-7">
-          <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[#8C6B3F]">
-            Metode Kerja
-          </p>
-          <h2 class="mt-2 font-serif text-3xl tracking-tight text-[#1C1B19] sm:text-4xl">
-            Bagaimana Tuning dengan Pendengaran Bekerja?
+  <!-- What happens during visit -->
+  <section class="border-y border-border-hairline bg-surface-subtle py-14 sm:py-20">
+    <div class="container-page">
+      <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+          <h2 class="text-2xl font-bold tracking-[-0.025em] text-ink sm:text-3xl">
+            Tahapan pengerjaan
           </h2>
-          <p class="mt-4 text-sm leading-relaxed text-[#5B5751] sm:text-base">
-            Tuning piano akustik bukan sekadar mencocokkan angka frekuensi satu per satu, melainkan menciptakan keselarasan suara antar seluruh senar yang beresonansi bersama di dalam tubuh piano.
+          <p class="mt-3 text-sm leading-relaxed text-ink-muted">
+            Setiap kunjungan dikerjakan pelan dan teliti tanpa terburu-buru.
           </p>
-
-          <div class="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2">
-            {earTuningPrinciples.map((item) => (
-              <div class="rounded-xl border border-[#E6E2DC] bg-white p-5">
-                <h3 class="text-base font-semibold text-[#1C1B19]">{item.title}</h3>
-                <p class="mt-2 text-sm leading-relaxed text-[#5B5751]">{item.description}</p>
-              </div>
-            ))}
-          </div>
         </div>
+
+        <ol class="divide-y divide-border-hairline border-y border-border-hairline lg:col-span-8">
+          {visitSteps.map((item) => (
+            <li class="grid grid-cols-1 gap-2 py-5 sm:grid-cols-12 sm:items-baseline">
+              <span class="text-xs font-semibold text-ink-soft tabular-nums sm:col-span-1">
+                {item.step}.
+              </span>
+              <h3 class="text-base font-semibold text-ink sm:col-span-4">
+                {item.title}
+              </h3>
+              <p class="text-sm leading-relaxed text-ink-muted sm:col-span-7">
+                {item.text}
+              </p>
+            </li>
+          ))}
+        </ol>
       </div>
     </div>
   </section>
 
-  <!-- What's Included -->
-  <section class="bg-white py-14 sm:py-20">
-    <div class="mx-auto max-w-6xl px-5 sm:px-8">
-      <div class="max-w-2xl">
-        <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[#8C6B3F]">
-          Rangkaian Sesi
-        </p>
-        <h2 class="mt-2 font-serif text-3xl tracking-tight text-[#1C1B19] sm:text-4xl">
-          Yang Termasuk dalam Satu Sesi Tuning
-        </h2>
-        <p class="mt-3 text-sm leading-relaxed text-[#5B5751] sm:text-base">
-          Setiap kunjungan dikerjakan secara runtut dan tidak terburu-buru demi hasil nada yang stabil serta enak didengar.
-        </p>
-      </div>
-
-      <div class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {includedSteps.map((item) => (
-          <div class="rounded-2xl border border-[#E6E2DC] bg-[#F6F5F2] p-6">
-            <span class="font-serif text-2xl text-[#8C6B3F]">{item.step}</span>
-            <h3 class="mt-3 text-base font-semibold text-[#1C1B19]">{item.title}</h3>
-            <p class="mt-2 text-sm leading-relaxed text-[#5B5751]">{item.text}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- Preparation Checklist -->
-  <section class="border-t border-[#E6E2DC] bg-[#F6F5F2] py-14 sm:py-20">
-    <div class="mx-auto max-w-6xl px-5 sm:px-8">
-      <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-        <div class="lg:col-span-7">
-          <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[#8C6B3F]">
-            Persiapan Kunjungan
-          </p>
-          <h2 class="mt-2 font-serif text-3xl tracking-tight text-[#1C1B19] sm:text-4xl">
-            Sebelum Penyetem Tiba di Lokasi
+  <!-- Preparation -->
+  <section class="bg-surface py-14 sm:py-20">
+    <div class="container-page">
+      <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
+        <div class="lg:col-span-6">
+          <h2 class="text-2xl font-bold tracking-[-0.025em] text-ink sm:text-3xl">
+            Persiapan sebelum Bapak datang
           </h2>
-          <p class="mt-4 text-sm leading-relaxed text-[#5B5751] sm:text-base">
-            Beberapa langkah sederhana ini membantu proses tuning dengan pendengaran berjalan lebih tenang, rapi, dan tepat waktu.
-          </p>
-
-          <ul class="mt-6 space-y-3.5">
+          <ul class="mt-6 divide-y divide-border-hairline border-y border-border-hairline">
             {preparationChecklist.map((point) => (
-              <li class="flex items-start gap-3 rounded-xl border border-[#E6E2DC] bg-white px-4 py-3.5 text-sm leading-relaxed text-[#1C1B19]">
-                <svg
-                  class="mt-0.5 h-5 w-5 shrink-0 text-[#8C6B3F]"
-                  viewBox="0 0 20 20"
-                  fill="currentColor"
-                  aria-hidden="true"
-                >
-                  <path
-                    fill-rule="evenodd"
-                    d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.857-9.809a.75.75 0 0 0-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z"
-                    clip-rule="evenodd"
-                  />
-                </svg>
-                <span class="text-[#5B5751]">{point}</span>
+              <li class="py-4 text-sm leading-relaxed text-ink-muted sm:text-[15px]">
+                {point}
               </li>
             ))}
           </ul>
+          <div class="mt-7">
+            <a
+              href={buildWhatsAppUrl('Halo Pak Sudarwanto, saya mau tanya jadwal stem piano dan ongkos transport ke rumah saya.')}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-whatsapp px-6 py-3 text-sm"
+            >
+              <WhatsAppIcon class="h-4 w-4 shrink-0" />
+              <span>Tanya jadwal &amp; transport</span>
+            </a>
+          </div>
         </div>
 
-        <div class="lg:col-span-5">
-          <div class="overflow-hidden rounded-2xl border border-[#E6E2DC] bg-white">
+        <div class="lg:col-span-6">
+          <div class="overflow-hidden rounded-lg bg-surface-subtle">
             <img
               src="/images/tuning-tools.png"
-              alt="Perlengkapan klasik tuning piano seperti tuas tuning, garpu tala, dan baji peredam"
+              alt="Peralatan stem piano berupa kunci tuning, karet peredam, dan garpu tala"
               class="aspect-[4/3] w-full object-cover"
               loading="lazy"
             />
           </div>
-          <p class="mt-3 text-xs leading-relaxed text-[#5B5751]">
-            Perlengkapan tuning klasik yang digunakan saat kunjungan ke lokasi pelanggan.
+          <p class="mt-2.5 text-xs text-ink-soft">
+            Kunci tuning, karet peredam (mute), dan garpu tala yang dibawa saat kunjungan.
           </p>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA Band -->
-  <section class="bg-white py-14 sm:py-16">
-    <div class="mx-auto max-w-6xl px-5 sm:px-8">
-      <div class="flex flex-col items-start justify-between gap-6 rounded-2xl border border-[#E6E2DC] bg-[#1C1B19] p-8 sm:p-10 md:flex-row md:items-center">
-        <div class="max-w-xl">
-          <h2 class="font-serif text-2xl tracking-tight text-white sm:text-3xl">
-            Tanyakan Jadwal & Estimasi Transport
-          </h2>
-          <p class="mt-2 text-sm leading-relaxed text-white/75 sm:text-base">
-            Kirimkan jenis piano (Upright Rp 350.000 / Grand Rp 500.000) dan area rumah Anda. Kami balas langsung melalui WhatsApp.
-          </p>
-        </div>
-        <a
-          href={buildWhatsAppUrl('Halo Sudarwanto Stemer Piano, saya ingin bertanya jadwal tuning dan estimasi ongkos transport.')}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex shrink-0 items-center justify-center gap-2.5 rounded-xl bg-[#15803D] px-6 py-3.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#166534] focus:outline-none focus:ring-2 focus:ring-[#15803D] focus:ring-offset-2 focus:ring-offset-[#1C1B19]"
-        >
-          <WhatsAppIcon class="h-4 w-4 shrink-0" />
-          <span>Hubungi via WhatsApp</span>
-        </a>
       </div>
     </div>
   </section>

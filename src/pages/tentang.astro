@@ -4,118 +4,77 @@ import PageHeader from '../components/PageHeader.astro';
 import WhatsAppIcon from '../components/WhatsAppIcon.astro';
 import { SITE, buildWhatsAppUrl } from '../data/site';
 
-const values = [
+const principles = [
   {
-    number: '01',
-    title: 'Ketelitian',
+    title: 'Dikerjakan dengan pendengaran',
     description:
-      'Setiap senar didengarkan secara saksama hingga nada unison menyatu bersih, interval oktaf terdengar lapang, dan harmoni antar-tuts terasa seimbang di seluruh papan nada.',
+      'Setiap senar diselaraskan lewat telinga langsung sampai getaran nadanya tenang, menyatu di unison, dan enak didengar saat dimainkan dalam akor.',
   },
   {
-    number: '02',
-    title: 'Transparan Tanpa Biaya Tersembunyi',
+    title: 'Tarif jelas sejak awal',
     description:
-      'Tarif dasar tuning disampaikan dengan jelas sejak awal: Upright Piano Rp 350.000 dan Grand Piano Rp 500.000 di luar ongkos transport. Ongkos transport dikonfirmasi di muka sebelum kunjungan.',
+      'Upright piano Rp 350.000 dan grand piano Rp 500.000 di luar ongkos transport. Nominal transport dari Cibodas Baru kami kabarkan sebelum jadwal disepakati.',
   },
   {
-    number: '03',
-    title: 'Ramah & Tepat Waktu',
+    title: 'Dikerjakan pelan dan sopan',
     description:
-      'Jadwal kunjungan disepakati langsung melalui WhatsApp agar sesuai waktu Anda. Komunikasi yang sopan, pengerjaan yang tenang, dan menghormati kenyamanan rumah Anda menjadi prioritas.',
-  },
-];
-
-const earPoints = [
-  {
-    title: 'Kepekaan terhadap resonansi alami',
-    description:
-      'Setiap piano akustik memiliki karakter kayu, papan suara (soundboard), dan panjang senar yang unik. Pendengaran terlatih membantu menyesuaikan ketegangan senar mengikuti resonansi asli instrumen Anda.',
-  },
-  {
-    title: 'Menilai overtones dan getaran (beats)',
-    description:
-      'Di balik satu nada terdapat lapisan nada atas (overtones) yang menentukan warna suara. Dengan mendengarkan pola getaran secara langsung, nada dapat diselaraskan agar terdengar bulat dan stabil.',
-  },
-  {
-    title: 'Harmoni utuh antar oktaf dan unison',
-    description:
-      'Tuning bukan sekadar menyamakan satu nada tunggal, melainkan memastikan seluruh oktaf dari bass hingga treble saling mengunci dengan harmonis ketika akor dan melodi dimainkan bersama.',
+      'Tidak terburu-buru. Hari dan jam kunjungan diatur lewat WhatsApp supaya sesuai waktu Anda di rumah maupun studio.',
   },
 ];
 ---
 
 <BaseLayout
-  title={`Tentang | ${SITE.name}`}
-  description="Mengenal Bapak Sudarwanto dan layanan khusus tuning piano akustik dengan pendengaran di Cibodas Baru, Kota Tangerang untuk wilayah Jadetabek."
+  title={`Tentang — ${SITE.name}`}
+  description="Mengenal Bapak Sudarwanto, penyetem piano akustik panggilan dengan pendengaran dari Cibodas Baru, Kota Tangerang."
   currentPath="/tentang"
 >
   <PageHeader
-    eyebrow="Tentang Kami"
-    title="Menjaga Harmoni Piano Akustik dengan Ketelitian Pendengaran"
-    subtitle="Profil singkat Bapak Sudarwanto dan pendekatan tuning piano akustik dengan pendengaran yang tenang, teliti, dan transparan."
+    title="Tentang Bapak Sudarwanto"
+    subtitle="Jasa stem piano akustik panggilan dengan pendengaran, berangkat dari Cibodas Baru, Kota Tangerang."
   />
 
-  <!-- Editorial Profile -->
-  <section class="bg-white py-16 sm:py-24">
-    <div class="mx-auto max-w-6xl px-5 sm:px-8">
-      <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+  <section class="bg-surface py-14 sm:py-20">
+    <div class="container-page">
+      <div class="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
         <div class="lg:col-span-6">
-          <div class="overflow-hidden rounded-2xl border border-[#E6E2DC] bg-[#F6F5F2]">
+          <div class="overflow-hidden rounded-lg bg-surface-subtle">
             <img
               src="/images/tuning-by-ear.png"
-              alt="Proses tuning piano akustik dengan ketelitian tangan dan pendengaran"
+              alt="Proses stem piano akustik dengan pendengaran langsung"
               class="aspect-[4/3] w-full object-cover"
               loading="eager"
             />
           </div>
-          <p class="mt-3 text-xs text-[#5B5751]">
-            Pendekatan khusus tuning piano akustik dengan pendengaran (tuning by ear).
+          <p class="mt-2.5 text-xs text-ink-soft">
+            Penyetelan langsung pada pin tuning menggunakan pendengaran.
           </p>
         </div>
 
         <div class="lg:col-span-6">
-          <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[#8C6B3F]">
-            Profil Stemer
-          </p>
-          <h2 class="mt-3 font-serif text-3xl sm:text-4xl font-normal tracking-tight text-[#1C1B19]">
-            Bapak Sudarwanto
-          </h2>
-          <p class="mt-1 text-sm font-medium text-[#5B5751]">
-            {SITE.name} — Cibodas Baru, Kota Tangerang
-          </p>
-
-          <div class="mt-6 space-y-4 text-sm sm:text-base leading-relaxed text-[#5B5751]">
+          <div class="space-y-4 text-sm leading-relaxed text-ink-muted sm:text-base">
             <p>
-              <strong class="font-medium text-[#1C1B19]">{SITE.name}</strong> adalah layanan khusus
-              tuning piano akustik dengan pendengaran (tuning by ear) yang berlokasi di Cibodas Baru,
-              Kota Tangerang, dan melayani kunjungan ke seluruh wilayah Jadetabek.
+              <strong class="font-semibold text-ink">{SITE.name}</strong> adalah usaha jasa rumahan milik Bapak Sudarwanto yang fokus khusus pada penyetelan (stem) piano akustik menggunakan pendengaran.
             </p>
             <p>
-              Dikerjakan langsung oleh Bapak Sudarwanto, fokus layanan ini sederhana namun mendasar:
-              membantu piano Upright maupun Grand di rumah, studio, sekolah musik, atau ruang ibadah
-              Anda kembali memiliki nada yang selaras, bersih, dan nyaman didengar.
+              Rumah dan titik berangkat berada di <span class="text-ink">{SITE.address}</span>, melayani panggilan untuk piano upright dan grand di area Jakarta, Depok, Tangerang, dan Bekasi.
             </p>
             <p>
-              Tanpa tergesa-gesa, setiap sesi tuning dilakukan dengan suasana tenang agar kepekaan
-              pendengaran dapat menangkap detail terkecil dari getaran senar piano Anda.
+              Setiap panggilan dikerjakan langsung oleh Bapak Sudarwanto dalam suasana yang tenang, sehingga getaran antar senar bisa didengarkan secara teliti dari register bas sampai nada paling tinggi.
             </p>
           </div>
 
-          <div class="mt-8 flex flex-wrap items-center gap-3">
+          <div class="mt-8 flex flex-wrap gap-3">
             <a
-              href={buildWhatsAppUrl('Halo Bapak Sudarwanto, saya ingin berkonsultasi mengenai jadwal tuning piano.')}
+              href={buildWhatsAppUrl('Halo Pak Sudarwanto, saya mau tanya jadwal stem piano.')}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 rounded-xl bg-[#15803D] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#166534]"
+              class="btn-whatsapp px-5 py-3 text-sm tabular-nums"
             >
-              <WhatsAppIcon class="h-4 w-4" />
-              <span>Hubungi via WhatsApp</span>
+              <WhatsAppIcon class="h-4 w-4 shrink-0" />
+              <span>WhatsApp {SITE.phoneDisplay}</span>
             </a>
-            <a
-              href="/layanan"
-              class="inline-flex items-center rounded-xl border border-[#E6E2DC] bg-white px-5 py-3 text-sm font-medium text-[#1C1B19] transition hover:bg-[#F6F5F2]"
-            >
-              Lihat Tarif Tuning
+            <a href="/layanan" class="btn-secondary px-5 py-3 text-sm">
+              Lihat tarif
             </a>
           </div>
         </div>
@@ -123,100 +82,32 @@ const earPoints = [
     </div>
   </section>
 
-  <!-- Why Tuning by Ear -->
-  <section class="border-y border-[#E6E2DC] bg-[#F6F5F2] py-16 sm:py-24">
-    <div class="mx-auto max-w-6xl px-5 sm:px-8">
-      <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
-        <div class="order-2 lg:order-1 lg:col-span-7">
-          <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[#8C6B3F]">
-            Mengapa Dengan Pendengaran
-          </p>
-          <h2 class="mt-3 font-serif text-3xl sm:text-4xl font-normal tracking-tight text-[#1C1B19]">
-            Sensitivitas terhadap Resonansi &amp; Harmoni Asli Piano
+  <!-- Principles as crisp hairline list -->
+  <section class="border-t border-border-hairline bg-surface-subtle py-14 sm:py-20">
+    <div class="container-page">
+      <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+          <h2 class="text-2xl font-bold tracking-[-0.025em] text-ink sm:text-3xl">
+            Cara kerja
           </h2>
-          <p class="mt-4 text-sm sm:text-base leading-relaxed text-[#5B5751]">
-            Piano akustik adalah instrumen hidup yang merespons suhu, kelembapan, dan karakter ruang.
-            Metode tuning dengan pendengaran memberi perhatian penuh pada cara bunyi piano benar-benar
-            terdengar oleh telinga manusia.
+          <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+            Fokus pada satu hal: menyetem piano akustik agar kembali nyaman dimainkan.
           </p>
-
-          <div class="mt-8 space-y-5">
-            {earPoints.map((point) => (
-              <div class="rounded-2xl border border-[#E6E2DC] bg-white p-5 sm:p-6">
-                <h3 class="text-base font-semibold text-[#1C1B19]">{point.title}</h3>
-                <p class="mt-2 text-sm leading-relaxed text-[#5B5751]">{point.description}</p>
-              </div>
-            ))}
-          </div>
         </div>
 
-        <div class="order-1 lg:order-2 lg:col-span-5">
-          <div class="overflow-hidden rounded-2xl border border-[#E6E2DC] bg-white">
-            <img
-              src="/images/tuning-tools.png"
-              alt="Peralatan tuning piano klasik seperti tuning lever, wedge mute, dan garpu tala"
-              class="aspect-[4/3] w-full object-cover"
-              loading="lazy"
-            />
-          </div>
-          <div class="mt-4 rounded-2xl border border-[#E6E2DC] bg-white p-5">
-            <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[#8C6B3F]">
-              Fokus Layanan
-            </p>
-            <p class="mt-2 text-sm leading-relaxed text-[#5B5751]">
-              Layanan ini berfokus sepenuhnya pada <strong class="font-medium text-[#1C1B19]">tuning piano akustik dengan pendengaran</strong> untuk Upright Piano dan Grand Piano.
-            </p>
-          </div>
-        </div>
+        <dl class="divide-y divide-border-hairline border-y border-border-hairline lg:col-span-8">
+          {principles.map((item) => (
+            <div class="grid grid-cols-1 gap-2 py-6 sm:grid-cols-12 sm:gap-6">
+              <dt class="text-base font-semibold text-ink sm:col-span-4">
+                {item.title}
+              </dt>
+              <dd class="text-sm leading-relaxed text-ink-muted sm:col-span-8 sm:text-[15px]">
+                {item.description}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
-    </div>
-  </section>
-
-  <!-- Core Values -->
-  <section class="bg-white py-16 sm:py-24">
-    <div class="mx-auto max-w-6xl px-5 sm:px-8">
-      <div class="max-w-2xl">
-        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[#8C6B3F]">
-          Prinsip Kerja
-        </p>
-        <h2 class="mt-3 font-serif text-3xl sm:text-4xl font-normal tracking-tight text-[#1C1B19]">
-          Nilai yang Kami Jaga di Setiap Kunjungan
-        </h2>
-      </div>
-
-      <div class="mt-10 grid gap-6 md:grid-cols-3">
-        {values.map((val) => (
-          <article class="flex flex-col rounded-2xl border border-[#E6E2DC] bg-[#F6F5F2]/60 p-6 sm:p-7">
-            <span class="font-serif text-2xl text-[#8C6B3F]">{val.number}</span>
-            <h3 class="mt-4 text-lg font-semibold text-[#1C1B19]">{val.title}</h3>
-            <p class="mt-2.5 text-sm leading-relaxed text-[#5B5751]">{val.description}</p>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA Strip -->
-  <section class="border-t border-[#E6E2DC] bg-[#F6F5F2] py-14 sm:py-16">
-    <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-5 sm:flex-row sm:items-center sm:px-8">
-      <div class="max-w-xl">
-        <h2 class="font-serif text-2xl sm:text-3xl font-normal text-[#1C1B19]">
-          Ingin Menjadwalkan Tuning Piano Anda?
-        </h2>
-        <p class="mt-2 text-sm leading-relaxed text-[#5B5751]">
-          Sampaikan jenis piano dan lokasi Anda di Jadetabek. Bapak Sudarwanto siap membantu mengonfirmasi
-          jadwal yang nyaman serta ongkos transport dari Cibodas Baru.
-        </p>
-      </div>
-      <a
-        href={buildWhatsAppUrl('Halo Bapak Sudarwanto, saya ingin menjadwalkan tuning piano dengan pendengaran.')}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="inline-flex shrink-0 items-center gap-2.5 rounded-xl bg-[#15803D] px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#166534]"
-      >
-        <WhatsAppIcon class="h-5 w-5" />
-        <span>Chat WhatsApp Sekarang</span>
-      </a>
     </div>
   </section>
 </BaseLayout>
